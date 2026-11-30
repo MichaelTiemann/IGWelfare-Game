@@ -491,10 +491,17 @@ def main() -> None:
         help="Directory containing theme folders (default: themes)",
     )
     parser.add_argument(
+        "-t",
         "--theme",
         type=str,
         default="generic",
-        help="Theme ID to render: generic | waka_hourua | foils_pakeha",
+        help="Theme ID to render: generic | waka_hourua (or waka) | foils_pakeha | all",
+    )
+    parser.add_argument(
+        "-a",
+        "--all",
+        action="store_true",
+        help="Render all 3 print themes (generic, waka_hourua, foils_pakeha)",
     )
     parser.add_argument(
         "--co2-pos",
@@ -506,26 +513,33 @@ def main() -> None:
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path("build/generic.html"),
-        help="Output HTML file path (default: build/generic.html)",
+        default=None,
+        help="Output HTML file path (default: build/<theme>.html)",
     )
     args = parser.parse_args()
+    if args.all:
+        args.theme = "all"
+    elif args.theme == "waka":
+        args.theme = "waka_hourua"
 
     deck_data = load_yaml(args.cards_yaml, required=True)
-    theme_cfg = resolve_theme_config(args.themes_dir, args.theme)
-    html_out = render_deck_html(
-        deck_data, theme_cfg, args.themes_dir, args.theme, args.co2_pos, args.out
-    )
-
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(html_out, encoding="utf-8")
     unique_cards = len(deck_data.get("cards", []))
     expanded_cards = sum(max(1, int(c.get("copies", 1))) for c in deck_data.get("cards", []))
     pad_wildcards = (10 - expanded_cards % 10) % 10
-    print(
-        f"[OK] Rendered {unique_cards} unique cards ({expanded_cards} total w/ tranches) + {pad_wildcards} wildcards "
-        f"(theme='{args.theme}', co2_pos='{args.co2_pos}') -> {args.out}"
-    )
+
+    themes_to_build = ["generic", "waka_hourua", "foils_pakeha"] if args.theme == "all" else [args.theme]
+    for th in themes_to_build:
+        out_path = args.out if (args.out is not None and len(themes_to_build) == 1) else Path(f"build/{th}.html")
+        theme_cfg = resolve_theme_config(args.themes_dir, th)
+        html_out = render_deck_html(
+            deck_data, theme_cfg, args.themes_dir, th, args.co2_pos, out_path
+        )
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(html_out, encoding="utf-8")
+        print(
+            f"[OK] Rendered {unique_cards} unique cards ({expanded_cards} total w/ tranches) + {pad_wildcards} wildcards "
+            f"(theme='{th}', co2_pos='{args.co2_pos}') -> {out_path}"
+        )
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 $schema: https://json-schema.org/draft/2020-12/schema
-title: Foils & Founders v2026.11 80-Card Master Deck Schema
+title: Foils & Founders v2026.12 80-Card Master Deck Schema
 type: object
 required:
 - cards

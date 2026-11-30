@@ -13,6 +13,7 @@ License: GPL-3.0-or-later / MIT
 """
 
 from __future__ import annotations
+import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -329,7 +330,7 @@ def build_board_svg() -> str:
         (308, 250, "#1E3A5F", "#8ECAE6", "83.0 -> 96.0: SCOTLAND", "Stalls at 96.0 (T:08: No B:07/B:08 Tax)"),
         (570, 270, "#163E47", "#00B4D8", "88.0 -> 107.2: FINLAND BOAT", "D20 Roll: 1-5(-0.5) 6-15(+1) 16-20(+2)"),
         (852, 260, "#4F3708", "#FFB703", "90.0 -> 105: 1989 JAPAN", "Turn 7 Land Bubble Crash (-3/turn)"),
-        (1124, 290, "#134035", "#2A9D8F", "114.8: AOTEAROA SS1 FOILS", "Scrabble Gamma = 1.0x | +2.60/turn"),
+        (1124, 290, "#134035", "#2A9D8F", "113.2: AOTEAROA SS1 FOILS", "Scrabble Gamma = 1.0x | +2.60/turn"),
         (1426, 328, "#1A4D2E", "#80ED99", "126.0: SS2 HYDROFOIL VICTORY!", "Gamma = 1.5x (+0.05x/Early Turn) #1 OECD"),
     ]
     for mx, mw, mfill, mstroke, mtitle, msub in milestones:
@@ -348,6 +349,8 @@ def build_board_svg() -> str:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Render SVG & HTML Tabletop Board Mat (output/foils_and_founders_board_mat.{svg,html})")
+    ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     svg_content = build_board_svg()
     svg_path = OUT_DIR / "foils_and_founders_board_mat.svg"

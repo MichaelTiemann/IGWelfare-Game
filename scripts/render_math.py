@@ -86,7 +86,7 @@ CANONICAL_EQUATIONS: Dict[str, str] = {
     "B:12": (
         r"\begin{aligned}"
         r"\Delta_{\mathrm{syn},w} &= \mathrm{CE}_k(A_w \cup B_w) - \mathrm{CE}_k(A_w) - \mathrm{CE}_k(B_w) > 0 \\"
-        r"\mathrm{CE}^{\mathrm{SS2}} &= 11.23\text{ pp (Isolated)} + 13.47\text{ pp (Wedges 1--4)} = +24.70\text{ pp}"
+        r"\mathrm{CE}^{\mathrm{SS2}} &= 12.28\text{ pp (Isolated)} + 5.71\text{ pp (Wedges 1--4)} = +17.99\%\text{ Core }(+19.88\%\text{ Arts})"
         r"\end{aligned}"
     ),
     "B:13": (
@@ -253,8 +253,8 @@ CANONICAL_EQUATIONS: Dict[str, str] = {
         r"\min\left(1.15,\;\max\left(0.50,\;\frac{p_{\mathrm{super}}}{0.18}\left(\frac{Q_{k,0}}{Q_k}\right)^{0.35}\right)\right)"
     ),
     "K:10": (
-        r"\mathrm{CE}_{\mathrm{Nat}}(\text{All 4 Coalitions}) = +24.70\% \;\gg\; "
-        r"\sum_{c=1}^{4} \mathrm{CE}_{\mathrm{Nat}}(\text{Silo}_c\text{ alone vs. LTFM} < 0)"
+        r"\mathrm{CE}_{\mathrm{Nat}}(\mathcal{N}) = +17.99\%\text{ Core }(+19.88\%\text{ Arts}), \quad "
+        r"\text{Blocking Sub-Coalitions} = 0/30, \quad \Delta V_r^{\mathrm{Vickrey}}(\delta > 0) = 0"
     ),
     "N:01": (
         r"\begin{aligned}"
@@ -300,7 +300,7 @@ CANONICAL_EQUATIONS: Dict[str, str] = {
     "N:09": (
         r"\begin{aligned}"
         r"T_{\mathrm{IG}} &= Q_h \times Q_a \times \Pi_{\mathrm{mig}} \quad \text{coupled with } \mathrm{Solve\_Spatial\_GE\_Loop}(\mathrm{HH}_{1..4},\,\mathrm{Firm}_{1..4}) \\"
-        r"&\implies +24.70\%\text{ CE (SS2 Pre-NDC)}"
+        r"&\implies +17.99\%\text{ CE Core }(+19.88\%\text{ w/ Arts; }+319.7\text{ kFTE Jobs)}"
         r"\end{aligned}"
     ),
     "H:01": (
@@ -402,8 +402,8 @@ CANONICAL_EQUATIONS: Dict[str, str] = {
         r"\quad \text{amplified by } \lambda_{\mathrm{col}} = 2.50"
     ),
     "P:05": (
-        r"\mathrm{CE}_{\mathrm{full}}^{\mathrm{SS2}}\;(+24.92\%) = \mathrm{CE}_{\mathrm{pre\text{-}NDC}}^{\mathrm{SS2}}\;(+24.70\%) + "
-        r"\Delta\mathrm{CE}_{\mathrm{NDC+Biogenic+CleanGreen}}\;(\text{Wedge 5} = +1.03\%)"
+        r"\mathrm{NDC1\_Gap} : 61.2\;\mathrm{MtCO_2e}\;(-22.57\%\text{ CE trap}) \longrightarrow "
+        r"11.7\;\mathrm{MtCO_2e}\;\;(\mathrm{CERF\;Exergy} \oplus \mathrm{Taiao\;Rotation})"
     ),
     "P:06": (
         r"\Delta\mathrm{CE}(\text{Shock} \,|\, \mathrm{SS2}) - \Delta\mathrm{CE}(\text{Shock} \,|\, \mathrm{SS0}) \gg 0"

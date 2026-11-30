@@ -750,7 +750,7 @@ def render_boards_html(board_data: dict, theme_cfg: dict, theme_id: str) -> str:
         </div>
         <div class="banner-right">
           <div><strong>Phase Track:</strong> &#9744; SS0 Status Quo &rarr; &#9744; SS1 Year-5 Audit (3.8x) &rarr; &#9744; SS2 Plan A/B 50/50 Harvest</div>
-          <div><strong>Victory (B:16 / N:09):</strong> Struggling &le; 1.5% &bull; Cohesion 126.0 &bull; Super @ 64 &bull; PAYE 18.25% (+24.70% CE)</div>
+          <div><strong>Victory (B:16 / N:09):</strong> Struggling &le; 1.5% &bull; Cohesion 126.0&ndash;134.5 &bull; Super @ 64 &bull; PAYE 18.25% (+17.99% Core / +19.88% Arts CE)</div>
         </div>
       </header>
 
@@ -850,28 +850,41 @@ def main() -> None:
         help="Directory containing theme folders (default: themes)",
     )
     parser.add_argument(
+        "-t",
         "--theme",
         type=str,
         default="generic",
-        help="Theme ID to render: generic | waka_hourua | foils_pakeha",
+        help="Theme ID to render: generic | waka_hourua (or waka) | foils_pakeha | all",
+    )
+    parser.add_argument(
+        "-a",
+        "--all",
+        action="store_true",
+        help="Render all 3 print themes (generic, waka_hourua, foils_pakeha)",
     )
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path("build/boards_generic.html"),
-        help="Output HTML file path (default: build/boards_generic.html)",
+        default=None,
+        help="Output HTML file path (default: build/boards_<theme>.html)",
     )
     args = parser.parse_args()
+    if args.all:
+        args.theme = "all"
+    elif args.theme == "waka":
+        args.theme = "waka_hourua"
 
     board_data = load_yaml(args.board_yaml, required=True)
-    theme_cfg = resolve_theme_config(args.themes_dir, args.theme)
-    html_out = render_boards_html(board_data, theme_cfg, args.theme)
-
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(html_out, encoding="utf-8")
-    print(
-        f"[OK] Rendered 2 A3 Landscape Playmat & Token sheets (theme='{args.theme}') -> {args.out}"
-    )
+    themes_to_build = ["generic", "waka_hourua", "foils_pakeha"] if args.theme == "all" else [args.theme]
+    for th in themes_to_build:
+        out_path = args.out if (args.out is not None and len(themes_to_build) == 1) else Path(f"build/boards_{th}.html")
+        theme_cfg = resolve_theme_config(args.themes_dir, th)
+        html_out = render_boards_html(board_data, theme_cfg, th)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(html_out, encoding="utf-8")
+        print(
+            f"[OK] Rendered 2 A3 Landscape Playmat & Token sheets (theme='{th}') -> {out_path}"
+        )
 
 
 if __name__ == "__main__":

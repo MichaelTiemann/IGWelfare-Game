@@ -20,6 +20,8 @@ License: GPL-3.0-or-later / MIT
 """
 
 from __future__ import annotations
+import argparse
+import copy
 import html
 import re
 from pathlib import Path
@@ -29,19 +31,102 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CARDS_YAML = ROOT / "decks" / "cards.yaml"
 DECK_YAML = ROOT / "decks" / "study_cards.yaml"
+THEMES_DIR = ROOT / "themes"
 OUT_DIR = ROOT / "output"
-OUT_HTML = OUT_DIR / "foils_and_founders_study_slides.html"
+
+HTML_THEMES: Dict[str, Dict[str, str]] = {
+    "hydrofoil": {
+        "label": "Up on Foils (Deep Pacific Navy)",
+        "suffix": "",
+        "bg_dark": "#050C16",
+        "slide_grad": "linear-gradient(145deg, #071324 0%, #0B1D33 55%, #081C24 100%)",
+        "header_bg": "rgba(8, 22, 38, 0.92)",
+        "text_main": "#F1FAEE",
+        "text_muted": "#A8DADC",
+        "gold": "#F4C97E",
+        "extra_css": "",
+    },
+    "waka": {
+        "label": "Te Waka Hourua (Kauri, Pounamu & Kokowai)",
+        "suffix": "_waka",
+        "bg_dark": "#100B08",
+        "slide_grad": "linear-gradient(145deg, #16100C 0%, #211712 55%, #12211D 100%)",
+        "header_bg": "rgba(26, 17, 13, 0.94)",
+        "text_main": "#F9F4EC",
+        "text_muted": "#D8C3A5",
+        "gold": "#E9B862",
+        "extra_css": (
+            ".play-panel { background: rgba(31, 22, 18, 0.88) !important; } "
+            ".study-panel { background: rgba(18, 33, 29, 0.88) !important; } "
+            ".equation-stage { background: rgba(13, 9, 7, 0.95) !important; border-color: #E9B862 !important; }"
+        ),
+    },
+    "academic": {
+        "label": "Academic Monograph & Print (Daylight Ivory)",
+        "suffix": "_academic",
+        "bg_dark": "#EAE5DC",
+        "slide_grad": "linear-gradient(145deg, #FAF8F3 0%, #F4F1EA 55%, #EEF2F6 100%)",
+        "header_bg": "rgba(255, 255, 255, 0.96)",
+        "text_main": "#14213D",
+        "text_muted": "#475569",
+        "gold": "#8C2D19",
+        "extra_css": (
+            "body, .slide, .col-panel, .lens-box p, .mechanic-box p, .study-block p, .cite-list li, "
+            ".impact-item, .cost-box, .mana-box, .header-titles h1 { color: #14213D !important; } "
+            ".header-titles .subtitle, .panel-tag, .eq-tag, .slide-num-badge { color: #475569 !important; } "
+            ".col-panel, .lens-box, .mechanic-box, .study-block, .impact-item { "
+            "background: rgba(255, 255, 255, 0.92) !important; border-color: rgba(20, 33, 61, 0.22) !important; } "
+            ".code-hook-bar, .equation-stage { background: #FFFDF9 !important; color: #14213D !important; "
+            "border-color: #8C2D19 !important; } "
+            ".code-pill, .syn-pill { background: #E2E8F0 !important; color: #0F172A !important; } "
+            ".card-id-pill { color: #FFFFFF !important; } "
+            ".box-label, .lens-title, .deck-pill { color: #8C2D19 !important; } "
+            "mjx-container, .eq-display { color: #0B1F36 !important; }"
+        ),
+    },
+    "blueprint": {
+        "label": "1925 Quantum Blueprint (Naval & Systems Grid)",
+        "suffix": "_blueprint",
+        "bg_dark": "#041228",
+        "slide_grad": (
+            "linear-gradient(rgba(72, 202, 228, 0.07) 1px, transparent 1px), "
+            "linear-gradient(90deg, rgba(72, 202, 228, 0.07) 1px, transparent 1px), "
+            "linear-gradient(145deg, #061A38 0%, #0A2752 55%, #082145 100%)"
+        ),
+        "header_bg": "rgba(4, 18, 40, 0.94)",
+        "text_main": "#ECF8F8",
+        "text_muted": "#90E0EF",
+        "gold": "#FFD166",
+        "extra_css": (
+            ".slide { background-size: 28px 28px, 28px 28px, 100% 100% !important; } "
+            ".play-panel { background: rgba(10, 39, 82, 0.84) !important; } "
+            ".study-panel { background: rgba(8, 33, 69, 0.84) !important; } "
+            ".equation-stage { background: rgba(4, 18, 40, 0.96) !important; border-color: #48CAE4 !important; }"
+        ),
+    },
+}
 
 
-# Inverse-Hub Base Mana mapping from Foils & Founders Gameplay Rules
-TIER_1_HUBS = {"B:00", "B:01", "B:02", "B:05", "E:01", "N:01", "N:02"}
-TIER_2_BRIDGES = {
-    "B:03", "B:04", "B:07", "C:01", "C:02", "C:03", "C:05",
-    "N:03", "N:04", "N:05", "K:01", "K:02", "K:03", "K:04", "K:05",
-}
-TIER_3_CAPSTONES = {
-    "B:06", "B:08", "B:09", "C:04", "C:06", "E:02", "E:03", "N:06", "K:06", "K:07",
-}
+def apply_waka_card_overrides(cards: List[Dict[str, Any]], theme_name: str) -> List[Dict[str, Any]]:
+    if theme_name != "waka":
+        return cards
+    waka_yaml = THEMES_DIR / "waka_hourua" / "theme.yaml"
+    if not waka_yaml.exists():
+        return cards
+    tdata = yaml.safe_load(waka_yaml.read_text(encoding="utf-8")) or {}
+    overrides = tdata.get("cards") or tdata.get("card_overrides") or {}
+    if isinstance(overrides, list):
+        overrides = {str(x.get("id")): x for x in overrides if x.get("id")}
+    out: List[Dict[str, Any]] = []
+    for c in cards:
+        mc = copy.deepcopy(c)
+        ov = overrides.get(str(mc.get("id")), {})
+        if isinstance(ov, dict):
+            for k in ("name", "title", "type", "flavor_text", "effects"):
+                if k in ov and ov[k]:
+                    mc[k] = ov[k]
+        out.append(mc)
+    return out
 
 DECK_COLORS: Dict[str, Dict[str, str]] = {
     "B": {"name": "Base Lifecycle & Fiscal Gate", "accent": "#2A9D8F", "bg": "#0A2229", "badge": "#14453D"},
@@ -126,13 +211,13 @@ def build_title_slide_html(total_slides: int) -> str:
           <div class="panel-tag">RIGHT VERTICAL PANEL • EMPIRICAL &amp; OLG MODEL ARCHITECTURE</div>
           <div class="study-block">
             <div class="box-label">8-PTYPE &times; 4-REGION GENERAL EQUILIBRIUM GPU ENGINE</div>
-            <p>Every card in this 81-slide deck compiles a formal theorem and calibrated parameter from the companion <strong>IGWelfare</strong> MATLAB/Python codebase (<code>NZ_4Region_Master.m</code>, <code>PolicyExperiment_LeeSeshadri_4Region.m</code>, <code>QEA_2026.m</code>) and empirical longitudinal microdata.</p>
+            <p>Every card in this 81-slide deck compiles a formal theorem and calibrated parameter from the companion <strong>IGWelfare</strong> modular 5-Sector GPU/Octave codebase (<code>Run_IGW_Spatial_Suite.m</code>, <code>ReturnFn_SpatialHH.m</code>, <code>Solve_Dynamic_Surplus_Portfolio_GE.m</code>) and empirical longitudinal microdata.</p>
           </div>
           <div class="study-block">
             <div class="box-label">CORE EMPIRICAL ANCHORS ACROSS ALL 80 CARDS</div>
             <ul class="cite-list">
-              <li><strong>Dunedin Multidisciplinary Study (Poulton et al. 2015) &amp; GUiNZ (Morton et al. 2023):</strong> 22% ($d20: 1\\text{{--}}4$) to 30% ($d20: 1\\text{{--}}6$) early subsistence corner ($\\Pr(i_c=0)$) &amp; 80/20 concentration of $50.5B/yr fiscal drag.</li>
-              <li><strong>Cunha, Heckman, &amp; Schennach (2010) &amp; Lee &amp; Seshadri (2019):</strong> Multi-stage CES dynamic complementarity ($\\phi_1 = -0.50$) proving 6.8:1 ROI on Gate 1–2 vs. late remediation collapse.</li>
+              <li><strong>Dunedin Multidisciplinary Study (Caspi et al. 2016) &amp; GUiNZ (Morton et al. 2025):</strong> 22% ($d20: 1\\text{{--}}4$) to 30% ($d20: 1\\text{{--}}6$) early subsistence corner ($\\Pr(i_c=0) = 25.8\\%$) driving 74.1% of acute adult remediation drag.</li>
+              <li><strong>Cunha, Heckman, &amp; Schennach (2010) &amp; [2B-Prop-Wedge1]:</strong> Two-stage CES plasticity ($\\varphi_1 = +0.35$) &rarr; harmonic bottleneck ($\\varphi_2 = -0.95$), delivering $3.96\\times$ bundled Dual-Gate Hulten leverage.</li>
               <li><strong>Guvenen et al. (2023) &amp; Murphy, Shleifer, &amp; Vishny (1991):</strong> Use-It-Or-Lose-It wealth/estate tax shift rotating capital from passive land ($z_\\ell$) to high-return builders ($z_h$, <code>20:01</code>–<code>20:19</code>).</li>
               <li><strong>Williamson (2009), Ostrom (2010), &amp; Romer (1990):</strong> Polycentric governance, ACC Year-5 actuarial breakeven ($3.84\\times$), and non-rival knowledge spillovers.</li>
             </ul>
@@ -150,7 +235,7 @@ def build_title_slide_html(total_slides: int) -> str:
           <span class="slide-num-badge">Slide 1 of {total_slides}</span>
         </div>
         <div class="eq-display">
-          $$\\mathcal{{W}}(\\mu^\\star) = \\int_{{\\mathcal{{S}}}} V_1(s) \\, d\\mu^\\star(s) \\xrightarrow{{\\text{{SS0}} \\to \\text{{SS2}}}} +20.49\\% \\text{{ CE Welfare}}, \\qquad \\Sigma_{{\\text{{Aotearoa}}}} = \\left( \\sum_{{i=1}}^{{P}} \\mathcal{{M}}_i + \\sum_{{i=1}}^{{P}} \\mathcal{{W}}_i \\right) \\times \\Gamma_{{\\text{{Regime}}}} \\;\\; \\Big(\\bar{{\\Sigma}}_{{\\text{{Target}}}} \\ge 135\\text{{ pts/player}}\\Big)$$
+          $$\\mathcal{{W}}(\\mu^\\star) = \\int_{{\\mathcal{{S}}}} V_1(s) \\, d\\mu^\\star(s) \\xrightarrow{{\\text{{SS0}} \\to \\text{{SS2}}}} +17.99\\%\\text{{ Core / }}+19.88\\%\\text{{ Arts CE}}, \\qquad \\Sigma_{{\\text{{Aotearoa}}}} = \\left( \\sum_{{i=1}}^{{P}} \\mathcal{{M}}_i + \\sum_{{i=1}}^{{P}} \\mathcal{{W}}_i \\right) \\times \\Gamma_{{\\text{{Regime}}}} \\;\\; \\Big(\\bar{{\\Sigma}}_{{\\text{{Target}}}} \\ge 135\\text{{ pts/player}}\\Big)$$
         </div>
       </footer>
     </section>
@@ -266,12 +351,14 @@ def build_card_slide_html(card: Dict[str, Any], slide_idx: int, total_slides: in
     """
 
 
-def build_deck_html(cards: List[Dict[str, Any]]) -> str:
-    total_slides = len(cards) + 1  # Slide 1 (Title/Legend) + 44 Cards = 45 Slides
+def build_deck_html(cards: List[Dict[str, Any]], theme_name: str = "hydrofoil") -> str:
+    tcfg = HTML_THEMES[theme_name]
+    themed_cards = apply_waka_card_overrides(cards, theme_name)
+    total_slides = len(themed_cards) + 1  # Slide 1 (Title/Legend) + 80 Cards = 81 Slides
     slides_html = [build_title_slide_html(total_slides)]
 
     options_html = ['<option value="1">01 — Title &amp; Rule Zero Architecture</option>']
-    for idx, card in enumerate(cards, start=2):
+    for idx, card in enumerate(themed_cards, start=2):
         slides_html.append(build_card_slide_html(card, idx, total_slides))
         cid = esc(card.get("id", ""))
         ctitle = esc(card.get("name") or card.get("title") or "")
@@ -285,7 +372,7 @@ def build_deck_html(cards: List[Dict[str, Any]]) -> str:
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Foils &amp; Founders — 81-Slide Study Deck (Play Left | Study Right | Full-Width Equations)</title>
+  <title>Foils &amp; Founders — 81-Slide Study Deck ({esc(tcfg['label'])})</title>
   <script>
     window.MathJax = {{
       tex: {{
@@ -299,10 +386,10 @@ def build_deck_html(cards: List[Dict[str, Any]]) -> str:
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <style>
     :root {{
-      --bg-dark: #050C16;
-      --text-main: #F1FAEE;
-      --text-muted: #A8DADC;
-      --gold: #F4C97E;
+      --bg-dark: {tcfg['bg_dark']};
+      --text-main: {tcfg['text_main']};
+      --text-muted: {tcfg['text_muted']};
+      --gold: {tcfg['gold']};
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
@@ -330,7 +417,7 @@ def build_deck_html(cards: List[Dict[str, Any]]) -> str:
       display: none;
       width: 100%;
       height: 100%;
-      background: linear-gradient(145deg, #071324 0%, #0B1D33 55%, #081C24 100%);
+      background: {tcfg['slide_grad']};
       border: 2.5px solid var(--accent, #00B4D8);
       border-radius: 12px;
       padding: 0.95% 1.3%;
@@ -349,7 +436,7 @@ def build_deck_html(cards: List[Dict[str, Any]]) -> str:
       display: grid;
       grid-template-columns: 22% 52% 26%;
       align-items: center;
-      background: rgba(8, 22, 38, 0.9);
+      background: {tcfg['header_bg']};
       border-bottom: 2px solid var(--accent);
       border-radius: 8px;
       padding: 0.48% 1.1%;
@@ -700,6 +787,7 @@ def build_deck_html(cards: List[Dict[str, Any]]) -> str:
         box-shadow: none !important;
       }}
     }}
+    {tcfg['extra_css']}
   </style>
 </head>
 <body>
@@ -777,6 +865,22 @@ def build_deck_html(cards: List[Dict[str, Any]]) -> str:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Render themed Foils & Founders 81-Slide Study Decks (.html)")
+    ap.add_argument(
+        "-t", "--theme",
+        choices=["hydrofoil", "waka", "academic", "blueprint", "all"],
+        default="hydrofoil",
+        help="Visual theme to render (default: hydrofoil, or 'all' for all 4 themes)",
+    )
+    ap.add_argument(
+        "-a", "--all",
+        action="store_true",
+        help="Render all 4 visual themes (hydrofoil, waka, academic, blueprint)",
+    )
+    args = ap.parse_args()
+    if args.all:
+        args.theme = "all"
+
     if not DECK_YAML.exists():
         raise FileNotFoundError(f"Cannot find {DECK_YAML}")
 
@@ -787,11 +891,13 @@ def main() -> None:
     cards = [{**g_by_id.get(cid, {}), **s_by_id.get(cid, {})} for cid in g_by_id]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    html_out = build_deck_html(cards)
-    OUT_HTML.write_text(html_out, encoding="utf-8")
-
-    print(f"[OK] Rendered {len(cards) + 1}-slide widescreen deck ({len(cards)} cards + 1 Title Slide)")
-    print(f"     -> {OUT_HTML.relative_to(ROOT)}")
+    themes_to_build = ["hydrofoil", "waka", "academic", "blueprint"] if args.theme == "all" else [args.theme]
+    for th in themes_to_build:
+        sfx = HTML_THEMES[th]["suffix"]
+        out_path = OUT_DIR / f"foils_and_founders_study_slides{sfx}.html"
+        html_out = build_deck_html(cards, theme_name=th)
+        out_path.write_text(html_out, encoding="utf-8")
+        print(f"[OK] Rendered {len(cards) + 1}-slide HTML study deck [{th}: {HTML_THEMES[th]['label']}] -> {out_path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

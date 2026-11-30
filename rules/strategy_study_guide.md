@@ -1,5 +1,5 @@
 # FOILS & FOUNDERS: STRATEGY & ECONOMETRIC STUDY GUIDE
-*Bridging Tabletop Gameplay to the 5-Sector GPU Spatial OLG Solver (`v2026.11`)*  
+*Bridging Tabletop Gameplay to the 5-Sector GPU Spatial OLG Solver (`v2026.12`)*  
 *Companion to `cards.yaml`, `study_cards.yaml`, `foils_and_founders_gameplay.md`, & `Documents 1A–3`*  
 **Author:** Michael Tiemann (`mdtiemann@gmail.com`) | **License:** CC-BY-SA-4.0  
 **Repository:** `https://github.com/MichaelTiemann/IGWelfare`
@@ -17,7 +17,7 @@ Every card, die roll, and token in **Foils & Founders: The Aotearoa Deck** is an
 | **3-Slot *Whānau* Mat (`2-of-3`)** | Mixed-horizon lifecycle stages (`Being`, `Becoming`, `Crossing Over`) | Asymmetric missing slot forces cross-table Variant B deals until `N:08` + `B:15` (`Super 64`, `TFR -> 1.87/2.03`) unlock Slot 3. |
 | **`E:04` Thick vs. Thin Lens** | Dimension-free state-contingent conditioning (`Document 2T`) | Evaluates tail cliffs across `61 x 7 x 9 x 7 = 26,901` states/age/region at **zero extra GPU grid axes** (avoiding an `81x` Markov blowup). |
 | **13-Wave *Te Kāhui Waka* (`N:01`)** | Convex Perron–Frobenius mixing (`Doc 2A` §4.4) & $\eta_{k,m}(t)$ (`Doc 2B` §7.6) | Mixes pure `Waiter` and `Active` kernels (`0, 1/3, 2/3, 1`); cuts surge loss `88.9%` ($\phi_{\mathrm{adj}} = 0.18$) and lifts `SS1` yield to `95.5%–96.8%`. |
-| **$4 \times 4$ Coalition Matrix (`B:12`)** | 11-Layer Topkis (1998) supermodular lattice (`Table 19` & `Table 22`) | `+11.23 pp` isolated (`45.5%`) + **`+13.47 pp` Synergy Wedges (`54.5%`)** = **`+24.70% CE`** pre-NDC (`+25.19%` wave-convolved). |
+| **$4 \times 4$ Coalition Matrix (`B:12`)** | 11-Layer Topkis (1998) lattice & `[2B-Prop-Wedge1]` (`Tables 19, 22, 25`) | `+12.28 pp` isolated (`68.3%` Core) + **`+5.71 pp` Synergy Wedges (`31.7%` Core; `+7.60 pp` / `38.2%` w/ Arts)** = **`+17.99% CE` Core (`+19.88%` w/ Arts)**. |
 | **Labrousse Tax Keys (`C:06`)** | $4 \times 5$ Gumbel step-migration sorting & Guvenen firm Bellman (`ReturnFn_Firm.m`) | `Rural <-> Small <-> Large <-> Auckland` chain exposes `Large` (`25.9%`) to two-flank leakage unless locked; shifts $\Gamma_k$ from $z_l$ (`61%->6%`) to $z_h$ (`29%->88%`). |
 | **Food-Medicine Cluster (`C:07–C:10`)** | Dimension-free Rouwenhorst drift $\Delta\mu_{z,k}$ (`Doc 2T` §4.5) | `1.60x–2.16x` food hubs + anti-monopsony shift $\Delta\mu_{z,\mathrm{SS2}} = [+0.041..+0.010]$, retiring **`85%` of `SS1` `T_k`** to fund **`-0.64 pp` PAYE** (`-> 18.25%`). |
 | **Year-5 ACC Time-Bend (`B:09`)** | 25-Yr PBE IFRS 17 Continuation Valuation (`Plot_ActuarialContinuationValuation.m`) | At `2.0%` real SRTP (`30%` haircut), Year-5 multiple `35.25B / 9.19B = 3.84x > 3.50` target drives reform credibility $\lambda_{\mathrm{cred}}(t) \to 1.0$. |
@@ -57,11 +57,11 @@ The #1 strategic mistake in *Foils & Founders* is playing inside your own Wayfin
 Measured against the endogenous `-16.21% CE` LTFM fiscal sinkhole (`185%` debt, `28.2%` PAYE), **no coalition can save itself alone**:
 * **Coalition 3 Alone (`K:05` Enterprise Builders Silo — `69%` Neighbour-Dependent):** Own-lane policy yields **`+2.21% CE` vs. `+7.2% CE` connected** (`-9.12% CE` net after Status Quo LTFM drift!). Cutting corporate taxes stalls when `22%–30%` of youth lack foundational skills and `1 in 5` graduates move to Australia.
 * **Coalition 4 Alone (`K:07` Fiscal Stewards Silo — `60%` Neighbour-Dependent):** Own-lane stewardship yields **`+2.49% CE` vs. `+6.2% CE` connected**—and plunges to **`-6.80% CE` & `112%` Debt** under `T:03` *"Solve Debt First"* austerity! Cutting ECE and hiking Super to 70 triggers a `52%–68%` senior disability leak and strips `-36.2%` of `K_whanau` care.
-* **Coalition 2 Alone (`K:04` Whānau & Housing Justice Silo — `57%` Neighbour-Dependent):** Own-lane policy yields **`+3.52% CE` vs. `+8.2% CE` connected** (`-2.40% CE` net against LTFM drift). Without `z_h` job upgrading (`C:09`) and early skill formation (`B:01+B:03`), cash transfers hit the `T:08` Scotland ceiling.
-* **Coalition 1 Alone (`K:01` Children, Iwi & Youth Silo — `52%` Neighbour-Dependent):** Own-lane policy yields **`+6.33% CE` vs. `+13.0% CE` connected** (`-0.06% Children & Youth` standalone net against LTFM drift; `Document 3` Table A.2 sums `+6.33% + 3.52% + 2.21% + 2.49% = +14.55%` own-silo + **`+10.15%` off-diagonal wedges** = **`+24.70% CE`**!). Even `9.1:1` Barnardos/Iwi early wraparound stalls if *Kaiako* are priced out by `3.10x` urban rents (`H:06`) and mentored 21-year-olds are exiled across the Tasman (`H:04`).
+* **Coalition 2 Alone (`K:04` Whānau & Housing Justice Silo):** Spatial/LVR Stack 2 yields **`+4.62% CE`** (`+2.44%` LVT/Estate + `+0.99%` Grant + `+0.16%` $T_k$ + `+1.03%` Wedge 2), remaining underwater (`-2.40% CE` net) against LTFM drift without `z_h` job upgrading (`C:09`) and Dual-Gate skills (`B:01+B:03`).
+* **Coalition 1 Alone (`K:01` Children, Iwi & Youth Silo):** Dual-Gate Stack 1 yields **`+5.85% CE`** (`+2.65%` ECE + `+1.69%` Mentoring + `+1.51%` Wedge 1), yet `Table 27` proves supply-only human capital without `K:04` housing cooling and `K:05` `z_h` enterprise demand spikes graduate emigration to `26.1%` and loses `-58.9 kFTE` jobs (`+3.97% CE` vs. **`+17.99% CE` Core / `+19.88%` Arts** and **`+319.7 kFTE` jobs** when all four lanes unite!).
 
-### 3.2 Iron Law 2: `54.5%` (`+13.47 pp`) of the Prize Lives in Four Supermodular Wedges
-When all four lanes lash their hulls together (`B:12` + `K:10`), **7 Isolated Policy Levers (`+11.23 pp`, `45.5%`)** combine with **4 Dynamic Complementarity Wedges (`+13.47 pp`, `54.5%`)** to generate **`+24.70% CE` pre-NDC national welfare**:
+### 3.2 Iron Law 2: `31.7%–38.2%` (`+5.71` to `+7.60 pp`) of the Prize Lives in Supermodular Wedges
+When all four lanes lash their hulls together (`B:12` + `K:10`), **7 Isolated Policy Levers (`+12.28 pp`, `68.3%` Core)** combine with **4 Dynamic Complementarity Wedges (`+5.71 pp` Core `31.7%`; `+7.60 pp` / `38.2%` w/ Arts & Civic)** to generate **`+17.99% CE` Core (`+19.88% CE` w/ Arts) national welfare**:
 
 1. **Wedge 1 — Dual-Gate Human Capital Synergy (`+3.32% CE` Nat., `13.4%` Share | `B:01 + B:03 + N:03`):**
    * *Math:* Stage 1 (`Ages 0–5`) is highly malleable ($\varphi_1 = +0.35, \sigma_1 = 1.54 > 1$), whereas Stage 2 (`Ages 6–17`) is a strict Cunha–Heckman harmonic bottleneck ($\varphi_2 = -0.95, \sigma_2 = 0.513 < 1$) with `22%` unbanked fade-out ($\delta_{\theta,\mathrm{fade}} = 0.22$). Deploying `B:01` + `B:03` together eliminates fade-out, activates downward *tuakana* scaffolding ($G_{\mathrm{ECE},1}^{\mathrm{eff}} = G_{\mathrm{ECE},1}(1 + \kappa_{\mathrm{down}}M_{\mathrm{mentor}}\bar{\theta}_{J=5})$), and yields `+7.33% CE` (`+2.46%` L1 + `+1.56%` L2 + **`+3.32%` Wedge 1**).
@@ -76,7 +76,7 @@ When all four lanes lash their hulls together (`B:12` + `K:10`), **7 Isolated Po
 In `Compute_ThickVsThin_Auction_ABM.m` (`Documents 2T, 1F, & 2B` §7.4 & §7.7, `[Ref 60]`), 4,000 simulated Five-Assembly negotiations (`K01`–`K15`) across a 54-year historical backlog homotopy ($\psi_{\mathrm{backlog}} \in [\frac{1}{16}, 1]$) obey a single **Master Compositional & Clearinghouse Identity**:
 
 $$
-\Delta W_k\left(\mathbf{u}_A \prec \mathbf{u}_B ; \psi_{\mathrm{backlog}}\right) = \underbrace{\sum_{m \in \{A, B\}} \int \Delta v_m(s) \, d\mu_k(s)}_{\substack{\text{Isolated Main Effects} \\ (+11.23\text{ pp CE, } 45.5\%)}} + \underbrace{\mathbf{u}_A^{\top} \left(\int \frac{\partial^2 \mathcal{W}(s; \psi_{\mathrm{backlog}})}{\partial \mathbf{u}_A \partial \mathbf{u}_B} d\mu_k(s)\right) \mathbf{u}_B}_{\substack{\text{Symmetric Topkis Bundling Wedge } \mathbf{H}_{AB} > \mathbf{0} \\ (+13.47\text{ pp CE, } 54.5\%\text{ — Vanishes at Thin Means }\bar{s})}} + \underbrace{\frac{\left(\Delta \tau\right)^2}{2} \left\langle \mathbf{v} \,\middle|\, \left\lbrack \hat{\mathcal{G}}_B, \hat{\mathcal{G}}_A \right\rbrack \,\middle|\, \Psi_0 \right\rangle}_{\substack{\text{Antisymmetric BCH Sequencing Wedge} \\ (\text{Capability } \prec \text{ Capital Saves NZD } 3.8\text{B})}}
+\Delta W_k\left(\mathbf{u}_A \prec \mathbf{u}_B ; \psi_{\mathrm{backlog}}\right) = \underbrace{\sum_{m \in \{A, B\}} \int \Delta v_m(s) \, d\mu_k(s)}_{\substack{\text{Isolated Main Effects} \\ (+12.28\text{ pp CE, } 68.3\%\text{ Core})}} + \underbrace{\mathbf{u}_A^{\top} \left(\int \frac{\partial^2 \mathcal{W}(s; \psi_{\mathrm{backlog}})}{\partial \mathbf{u}_A \partial \mathbf{u}_B} d\mu_k(s)\right) \mathbf{u}_B}_{\substack{\text{Symmetric Topkis Bundling Wedge } \mathbf{H}_{AB} > \mathbf{0} \\ (+5.71\text{ pp Core / }+7.60\text{ pp Arts — Vanishes at Thin Means }\bar{s})}} + \underbrace{\frac{\left(\Delta \tau\right)^2}{2} \left\langle \mathbf{v} \,\middle|\, \left\lbrack \hat{\mathcal{G}}_B, \hat{\mathcal{G}}_A \right\rbrack \,\middle|\, \Psi_0 \right\rangle}_{\substack{\text{Antisymmetric BCH Sequencing Wedge} \\ (\text{Capability } \prec \text{ Capital Saves NZD } 3.8\text{B})}}
 $$
 
 subject to the **15-Contract State-Contingent Clearing & Shock-Resilience Condition** (`K01`–`K15`):
@@ -132,8 +132,8 @@ Urban players sometimes ask why they should co-stake provincial cards (`B:02`, `
 | Statutory Super Age ($A_{\mathrm{super}}$) | *Kuia / Whānau* Time Factor $\Phi_{\mathrm{time}}$ | Fiscal Leak / Offset & Sandwich Drag | Required `SS2` PAYE ($\tau_l^{\mathrm{req}}$) | National Welfare (`CE`) & Strategic Verdict |
 | :---: | :---: | :--- | :---: | :--- |
 | **Age `70` (`H:05` / `T:03` Trap)** | `0.638` (**`-36.2%` care loss!**) | `52%–68%` senior disability/ACC leak + **`K_whanau^net < 0` sandwich reversal** ($\psi_{\mathrm{sandwich}} = 0.28..0.35$) + regressive `h1–h2` wear! | `22.48%` (`25.00%` in `SS0` — **wipes out tax cut!**) | Boomerangs to `-6.80% CE` if paired with Year-0 ECE austerity! |
-| **Age `65` (`SS1` Baseline Shield)** | `1.000` (Protected) | `0%` displacement leak; universal rule preserves private saving incentives ($a'$). | `17.97%` | **`+24.53% CE`** — Essential `SS1` stability anchor. |
-| **Age `64` (`B:15` `SS2` Peak!)** | **`1.081` (`+8.1%` *Kuia* boost!)** | **`28%` ($\omega_{\mathrm{offset}} = 0.28$) avoided ACC / Supported Living offset**; lifts `TFR` (`1.66 -> 1.87 / 2.03`). | **`18.25%`** (`-3.75 pp` cut!) | **`+24.70% CE` (Global Optimum & Unlocks 3rd *Whānau* Slot!)** |
+| **Age `65` (`SS1` Baseline Shield)** | `1.000` (Protected) | `0%` displacement leak; universal rule preserves private saving incentives ($a'$). | `17.97%` | **`+17.82% CE` Core** — Essential `SS1` stability anchor. |
+| **Age `64` (`B:15` `SS2` Peak!)** | **`1.081` (`+8.1%` *Kuia* boost!)** | **`28%` ($\omega_{\mathrm{offset}} = 0.28$) avoided ACC / Supported Living offset**; lifts `TFR` (`1.66 -> 1.87`). | **`18.25%`** (`-3.75 pp` cut!) | **`+17.99% CE` Core / `+19.88%` Arts (Global Optimum & Unlocks 3rd Slot!)** |
 | **Age `60` (Denominator Wall)** | `1.158` (`+15.8%`) | Retiree dependency ratio swells to `39.78%`. | `21.05%` | Overshoots the working-age tax denominator. |
 
 ---
@@ -156,7 +156,7 @@ Why do early parliamentary elections (`Turns 3 & 6`) pose existential peril, whe
 ### 5.3 Same Dollar Outlay, Opposite Economic Physics: The `3.0%` GDP Defence Stress Test (`H:09`)
 Lifting defence spending from `~1.2%` to `3.0%` of GDP costs **`+1.8%` of GDP (`+NZD 8.0B/yr`)**—the **exact same gross annual outlay** as our 5-pillar `SS1` Generational Plan, except external military hardware carries a **`0x` domestic human-capital/TFP multiplier**:
 * **Loaded onto an Unreformed `SS0` Hull:** Debt hits the **`200.0%` sovereign ceiling**, PAYE surges to **`30.68%`**, and national welfare collapses to **`-21.69% CE`**.
-* **Carried on Coupled `SS2` Hydrofoils (`B:11 + B:14 + B:15`):** Aotearoa absorbs the entire `+NZD 8.0B/yr` defence levy in stride—achieving **`+21.18% CE` pre-NDC (`+42.87 pp` above `SS0`!)**, sinking Crown Debt from `42.0%` down to **`31.5%` of GDP**, and *still* cutting working-age PAYE to **`19.95%–20.65%`**!
+* **Carried on Shielded `SS2` Hydrofoils (`B:11 + B:14 + B:15 + E:01/E:03`):** Aotearoa absorbs the entire `+NZD 8.0B/yr` defence levy via `~NZD 14.5B/yr` clean-exergy FX savings—achieving **`+14.47% CE` Core 50/50 (`+36.16 pp` above `SS0`!)**, sinking Crown Debt from `42.0%` down to **`31.5%` of GDP**, and *still* cutting working-age PAYE below baseline!
 # ==============================================================================
 # FOILS & FOUNDERS STRATEGY & STUDY GUIDE — BATCH 3 (SECTIONS 6 & 7)
 # ==============================================================================
@@ -165,7 +165,7 @@ Lifting defence spending from `~1.2%` to `3.0%` of GDP costs **`+1.8%` of GDP (`
 
 ## 6. *Chasing Finland+*: Cross-Country Out-of-Sample Calibration & Rival Ceilings (`P:07`)
 
-Why can we trust that Aotearoa's simulated `+24.70% CE` (`SS2` pre-NDC), `-33.4%` Intergenerational Elasticity (IGE) compression, and `6.86x` 60-year GDP multiplier are achievable in the real world? Section 6.3 of `Document 2B` cross-validates every elasticity in our solver against **six historical and contemporary empirical episodes**—which double as your automated rival pace-boats in Solo and Co-Op *Chasing Finland+* race mode (`P:07`):
+Why can we trust that Aotearoa's simulated `+17.99% CE` Core (`+19.88% CE` w/ Arts & Civic), `+319.7 kFTE` net job creation, `-33.4% to -37.7%` Intergenerational Elasticity (IGE) compression, and `6.86x` 60-year GDP multiplier are achievable in the real world? Section 10 of `Document 2C` (and `Tables 32–33` frozen-parameter Finnish register validation) cross-validates every elasticity in our solver against **six historical and contemporary empirical episodes**—which double as your automated rival pace-boats in Solo and Co-Op *Chasing Finland+* race mode (`P:07`):
 
 | Benchmark Vessel / Episode | What They Built (Active Foils) | Missing Foil / Structural Ceiling | Empirical Proof & Tabletop Pace-Boat Rule |
 | :--- | :--- | :--- | :--- |

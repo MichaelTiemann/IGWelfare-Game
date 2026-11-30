@@ -410,7 +410,7 @@ def build_slide_base(prs: Presentation) -> Any:
 
 
 MASTER_EQ = (
-    r"\mathcal{W}(\mu^\star) = \int_{\mathcal{S}} V_1(s)\,d\mu^\star(s) \xrightarrow{\text{SS0}\to\text{SS2}} +24.70\%\text{ CE Welfare (Pre-NDC)}"
+    r"\mathcal{W}(\mu^\star) = \int_{\mathcal{S}} V_1(s)\,d\mu^\star(s) \xrightarrow{\text{SS0}\to\text{SS2}} +17.99\%\text{ Core / }+19.88\%\text{ Arts CE}"
     r"\qquad"
     r"\Sigma_{\text{Aotearoa}} = \left(\sum_{i=1}^{P}\mathcal{M}_i + \sum_{i=1}^{P}\mathcal{W}_i\right)\times\Gamma_{\text{Regime}} \;\; (\bar{\Sigma} \ge 135\text{ pts})"
 )
@@ -445,7 +445,7 @@ def populate_title_slide(prs: Presentation, total_slides: int) -> None:
     rtf.vertical_anchor = MSO_ANCHOR.TOP
     add_para(rtf, "RIGHT VERTICAL PANEL • EMPIRICAL & OLG MODEL ARCHITECTURE", 10.5, C_GOLD, bold=True, space_after=5)
     add_para(rtf, "🔬 8-PType × 4-Region General Equilibrium GPU Engine:", 10.5, C_CYAN, bold=True, space_after=2)
-    add_para(rtf, "Every card in this deck compiles a formal theorem and calibrated parameter from the companion IGWelfare MATLAB/Python codebase (24-File GPU Suite: Run_All_NZ_Intergen_Suite.m, ReturnFn_SpatialHH_Compact4D.m, Plot_Doc1D_TeKahuiWakaSequencing.m).", 9.5, C_WHITE, space_after=6)
+    add_para(rtf, "Every card in this deck compiles a formal theorem and calibrated parameter from the companion IGWelfare MATLAB/Python codebase (Modular 5-Sector GPU/Octave Suite: Run_IGW_Spatial_Suite.m, ReturnFn_SpatialHH.m, Solve_Dynamic_Surplus_Portfolio_GE.m).", 9.5, C_WHITE, space_after=6)
     add_para(rtf, "📚 Core Empirical Anchors Across the Cards:", 10.5, C_GREEN, bold=True, space_after=3)
     add_para(rtf, "• Dunedin Study (Poulton et al. 2015) & GUiNZ (Morton et al. 2023): 22% (d20: 1-4) to 30% (d20: 1-6) early subsistence corner & 80/20 concentration of $50.5B/yr fiscal drag.", 9.2, C_GOLD, space_after=3)
     add_para(rtf, "• Cunha, Heckman, & Schennach (2010) & Lee & Seshadri (2019): Multi-stage CES dynamic complementarity (φ₁ = +0.35, φ₂ = -0.95) proving 6.8:1 ROI on Gate 1-2 vs. late remediation collapse.", 9.2, C_GOLD, space_after=3)
@@ -592,7 +592,14 @@ def main() -> None:
         default="hydrofoil",
         help="Visual theme to render (default: hydrofoil, or 'all' for all 4 themes)",
     )
+    ap.add_argument(
+        "-a", "--all",
+        action="store_true",
+        help="Render all 4 visual themes (hydrofoil, waka, academic, blueprint)",
+    )
     args = ap.parse_args()
+    if args.all:
+        args.theme = "all"
 
     cards = load_joined_cards()
     all_tests = [("SLIDE_01", MASTER_EQ)] + [

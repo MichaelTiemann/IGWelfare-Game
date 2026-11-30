@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Foils & Founders: 20-Turn Coopetitive Monte Carlo Balance Simulator (v2026.11e)
+Foils & Founders: 20-Turn Coopetitive Monte Carlo Balance Simulator (v2026.12)
 ================================================================================
 Evaluates:
   1. +3 Mana Inverse-Hub Royalty + Waka Mataika Pioneer Bonus for Hub Builders
@@ -89,7 +89,7 @@ BOSS_TRAP_META: Dict[str, Tuple[int, float, Tuple[str, ...]]] = {
 CONSTRUCTIVE_TRACKED: Set[str] = (
     set(DEFAULT_TRANCHE_COPIES)
     | set(NOBEL_IDS)
-    | {"B:08", "B:09", "B:10", "B:15", "C:05", "C:06", "C:08", "E:01", "E:02", "E:03"}
+    | {"B:08", "B:09", "B:10", "B:14", "B:15", "C:05", "C:06", "C:07", "C:08", "E:01", "E:02", "E:03", "P:02"}
 )
 
 
@@ -102,19 +102,20 @@ class SimConfig:
     tranche_deck_enabled: bool = True
     coasian_trading_enabled: bool = True
     era_backlog: float = 1.0        # psi_backlog: 1/16 (1972) -> 1/4 (1995) -> 1.0 (2026 Master)
+    synergy_haircut: float = 0.0    # CBAx attribution haircut: 0.0 canonical | 0.30 CBAx | 0.50 double
     excluded_cards: FrozenSet[str] = frozenset()
     seed_mana: float = 3.0
-    hub_royalty_mana: float = 3.0
-    bridge_royalty_mana: float = 2.5
+    hub_royalty_mana: float = 1.80
+    bridge_royalty_mana: float = 1.35
     idle_mana_limit: int = 2
     idle_mana_decay: float = 1.0
-    abolish_impossible_bonus: float = 5.0
+    abolish_impossible_bonus: float = 4.1
     bystander_forfeit_ss1: float = 2.0
     bystander_forfeit_ss2: float = 3.0
     feral_backfire_forfeit: float = 2.0
-    watchdog_block_mana: float = 1.0
-    tier_mana: Tuple[float, float, float] = (1.0, 2.1, 4.6)
-    pillar_attempt_probs: Tuple[float, float, float, float] = (0.52, 0.44, 0.62, 0.80)
+    watchdog_block_mana: float = 0.65
+    tier_mana: Tuple[float, float, float] = (1.65, 2.70, 4.05)
+    pillar_attempt_probs: Tuple[float, float, float, float] = (0.48, 0.38, 0.52, 0.68)
     pillar_passive_rents: Tuple[float, float, float, float, float] = (0.0, 0.55, 1.45, 3.10, 5.20)
     crew_base_shield: float = 0.76
     governance_erosion_per_pillar: float = 0.16
@@ -394,12 +395,24 @@ def simulate_single_game(
                         px.mana -= loss_m
                         px.forfeit_mana += loss_m
             elif drawn_h == "H:09":
-                if ss_regime == 2 or ("E:03" in enacted_river and n07_milgrom):
+                exergy_fx_shield = ("E:03" in enacted_river) or ("E:01" in enacted_river and "B:14" in enacted_river)
+                if (ss_regime == 2 and exergy_fx_shield) or ("E:03" in enacted_river and n07_milgrom):
                     h09_survived = True
-                else:
-                    nz_cohesion = max(60.0, nz_cohesion - 2.2 * psi)
                     for px in players:
-                        px.wealth = max(0.0, px.wealth - 0.85 * psi)
+                        if px.strategy != "feral_spoiler":
+                            px.wealth = max(0.0, px.wealth - 0.35 * psi)
+                elif ss_regime == 2:
+                    # Foil-borne without Exergy FX shield feels the -3.52 pp CE wedge (+17.99% -> +14.47%)
+                    for px in players:
+                        if px.strategy != "feral_spoiler":
+                            px.mana = max(0.0, px.mana - 0.85 * psi)
+                            px.wealth = max(0.0, px.wealth - 0.75 * psi)
+                else:
+                    nz_cohesion = max(60.0, nz_cohesion - 2.6 * psi)
+                    for px in players:
+                        if px.strategy != "feral_spoiler":
+                            px.wealth = max(0.0, px.wealth - 1.35 * psi)
+                            px.mana = max(0.0, px.mana - 0.70 * psi)
             # Recycle drawn card back into boss_discard so Spoiler can also encounter it later
             boss_discard.append(drawn_h)
 
@@ -427,7 +440,9 @@ def simulate_single_game(
                     val = 0.48 if rc in ("N:07", "N:03", "N:04", "N:06") else 0.42
                 elif rc == "B:09" and "B:09" not in enacted_river and turn <= 8:
                     val = 0.47
-                elif rc in ("B:08", "E:01", "C:06", "C:08") and rc not in enacted_river:
+                elif rc in ("B:08", "P:02") and rc not in enacted_river:
+                    val = 0.44
+                elif rc in ("E:01", "B:14", "C:06", "C:08") and rc not in enacted_river:
                     val = 0.38
                 else:
                     val = 0.0
@@ -626,9 +641,13 @@ def simulate_single_game(
                 p.init_mana += 1.5
                 mana_active_this_turn[p_i] = True
 
-            # 3. Constructive Hand/River Execution (1 action normally; UP TO 2 atomic package plays if N:07 is live!)
-            if p.strategy in ("hub_builder", "shielded_arb", "constructive") or (p.strategy == "finisher" and turn >= 5):
-                max_plays = 2 if (n07_milgrom and p.wealth >= 1.6) else 1
+            # 3. Constructive Hand/River Execution (Arrow x Earned Mana unlocks N:07 2-card atomic package bids)
+            earned_table_mana = sum(px.init_mana + px.royalty_mana for px in players if px.strategy != "feral_spoiler")
+            arrow_pdsa_pool = sum(px.pdsa_bonus for px in players)
+            delib_bandwidth = float(np.tanh(earned_table_mana / 38.0 + 1.8 * arrow_pdsa_pool))
+            if p.strategy in ("hub_builder", "shielded_arb", "constructive") or (p.strategy == "finisher" and turn >= 4):
+                n07_pkg_ready = n07_milgrom and (p.wealth >= 1.6) and (rng_rolls.random() < (0.35 + 0.65 * delib_bandwidth))
+                max_plays = 2 if n07_pkg_ready else 1
                 played_any = False
 
                 for play_step in range(max_plays):
@@ -667,21 +686,23 @@ def simulate_single_game(
                             p.struggling_flags = [False] * len(p.ages)
                         tier_exposed = 0 if sl in ("G12_TAMARIKI", "G3_MENTOR") else 1
                         p.river_tiers_enacted.append(tier_exposed)
-                        pioneer_bonus = 0.9 if (p.strategy == "hub_builder" and sl in ("G12_TAMARIKI", "G3_MENTOR")) else 0.0
-                        p.mana += (1.8 * mg + pioneer_bonus) * h06_mult
-                        p.init_mana += (1.8 * mg + pioneer_bonus) * h06_mult
+                        pioneer_bonus = 1.25 if (p.strategy == "hub_builder" and sl in ("G12_TAMARIKI", "G3_MENTOR")) else (
+                            0.30 if (p.strategy == "finisher" and sl in ("G4_LAUNCH", "G5_GRANT")) else 0.0
+                        )
+                        p.mana += (2.35 * mg + pioneer_bonus) * h06_mult
+                        p.init_mana += (2.35 * mg + pioneer_bonus) * h06_mult
                         p.wealth += 0.35
                         mana_active_this_turn[p_i] = True
                         played_any = True
                         continue
 
-                    # Priority B: Enact Nobel Engine (N:01-N:09) or Key Structural Card (B:09, B:08, E:01-E:03, C:05-C:08)
+                    # Priority B: Enact Nobel Engine (N:01-N:09) or Key Structural Card (incl. B:08, B:14, C:07, P:02)
                     special_candidates = [
                         hc for hc in p.hand
-                        if (hc in NOBEL_IDS or hc in ("B:09", "B:08", "B:10", "B:15", "C:05", "C:06", "C:08", "E:01", "E:02", "E:03"))
+                        if (hc in NOBEL_IDS or hc in ("B:09", "B:08", "B:10", "B:14", "B:15", "C:05", "C:06", "C:07", "C:08", "E:01", "E:02", "E:03", "P:02"))
                         and hc not in enacted_river
                         and (hc != "N:09" or (ss_regime >= 1 and sum(1 for nx in NOBEL_IDS[:8] if nx in enacted_river) >= 2))
-                        and (hc != "B:15" or ss_regime >= 1)
+                        and (hc not in ("B:14", "B:15") or ss_regime >= 1)
                     ]
                     if special_candidates and p.wealth >= nobel_cost:
                         sc_id = special_candidates[0]
@@ -712,8 +733,8 @@ def simulate_single_game(
                             p.mana += 1.6
                             p.init_mana += 1.6
                         elif sc_id == "N:03":
-                            p.mana += 1.9
-                            p.init_mana += 1.9
+                            p.mana += 1.7
+                            p.init_mana += 1.7
                         elif sc_id == "N:04":
                             active_hazards.discard("H:01")
                             orthodoxy_row_avail.discard("H:01")
@@ -743,13 +764,40 @@ def simulate_single_game(
                         elif sc_id in ("E:01", "E:02", "E:03"):
                             p.exergy_unlocked = True
                             p.wealth += 1.0
-                            p.mana += 1.4
-                            p.init_mana += 1.4
-                        else:
-                            # B:08, B:10, B:15, C:05, C:06, C:08
+                            p.mana += 1.7
+                            p.init_mana += 1.7
+                        elif sc_id == "B:08":
+                            # Upgraded Aspect-3 workhorse (+2.44% CE isolated, 86.1% cohort approval)
                             p.river_tiers_enacted.append(1)
-                            p.mana += 1.6
-                            p.init_mana += 1.6
+                            p.mana += 2.2
+                            p.init_mana += 2.2
+                        elif sc_id == "B:15":
+                            # Stronger isolated Layer-10 PAYE/Super-64 + 1.65x Infra harvest (+3.37% CE)
+                            p.river_tiers_enacted.append(2)
+                            p.mana += 2.8
+                            p.init_mana += 2.8
+                        elif sc_id == "B:14":
+                            # Rationalized Layer-9 Debt-Sinking (+0.98% CE isolated, Table 36 44.8% SS2 share)
+                            p.river_tiers_enacted.append(2)
+                            p.mana += 2.0
+                            p.init_mana += 2.0
+                        elif sc_id == "C:07":
+                            # Low standalone Hulten leverage (0.35x -> 1.0 Mana), pays +1.6 Mana retirement dividend when C:08/E:01 live
+                            p.river_tiers_enacted.append(0)
+                            ret_div = 1.6 if ("C:08" in enacted_river and p.exergy_unlocked) else 0.0
+                            p.mana += 1.0 + ret_div
+                            p.init_mana += 1.0 + ret_div
+                        elif sc_id == "P:02":
+                            # Joiner Passport (24.29x leverage, +1.89% CE Arts/Civic) & Contingent Assembly
+                            p.river_tiers_enacted.append(1)
+                            nz_cohesion = min(126.0, nz_cohesion + 2.4)
+                            p.mana += 2.4
+                            p.init_mana += 2.4
+                        else:
+                            # B:10, C:05, C:06, C:08
+                            p.river_tiers_enacted.append(1)
+                            p.mana += 1.7
+                            p.init_mana += 1.7
                         continue
                     break
 
@@ -804,7 +852,9 @@ def simulate_single_game(
                             ]
                             has_counter_on_river = any(cnt_c in enacted_river for cnt_c in counters)
                             base_block = cfg.crew_base_shield if arb_indices else 0.44
-                            counter_bonus = 0.14 if has_counter_on_river else -0.08
+                            earned_m_now = sum(px.init_mana + px.royalty_mana for px in players if px.strategy != "feral_spoiler")
+                            vickrey_core_bonus = 0.10 * float(np.tanh(earned_m_now / 45.0)) if n07_milgrom else 0.0
+                            counter_bonus = (0.16 if has_counter_on_river else -0.06) + vickrey_core_bonus
                             effective_block = (
                                 base_block
                                 + counter_bonus
@@ -847,8 +897,11 @@ def simulate_single_game(
             capture_vis_mult *= 0.88
         if n05_ostrom:
             capture_vis_mult = min(1.18, capture_vis_mult + 0.12)
+        syn_keep = max(0.0, 1.0 - cfg.synergy_haircut)
         if n07_milgrom:
-            capture_vis_mult = min(1.22, capture_vis_mult + 0.08)
+            capture_vis_mult = min(1.22, capture_vis_mult + 0.10 * syn_keep)
+        if cfg.synergy_haircut > 0.0:
+            capture_vis_mult *= (1.0 - 0.32 * cfg.synergy_haircut)
 
         table_compass = sum(p.compass_peeks for p in players)
         n01_bonus = 2 if "N:01" in enacted_river else 0
@@ -868,11 +921,12 @@ def simulate_single_game(
                         if px.strategy != "feral_spoiler":
                             px.wealth = max(0.0, px.wealth - 0.35)
                 else:
-                    # 6-Yr Stop-Go Scissor-Blade Repeal!
-                    nz_cohesion = max(65.0, nz_cohesion - 3.0 * psi)
+                    # 6-Yr Stop-Go Scissor-Blade Repeal (N:03 Heckman dynamic lock shields 45% of fade-out)
+                    nz_cohesion = max(65.0, nz_cohesion - (1.8 if n03_heckman else 3.0) * psi)
+                    fade_loss = (0.75 if n03_heckman else 1.4) * psi
                     for px in players:
                         if px.strategy != "feral_spoiler":
-                            loss_e = min(px.mana, 1.4 * psi)
+                            loss_e = min(px.mana, fade_loss)
                             px.mana -= loss_e
                             px.forfeit_mana += loss_e
 
@@ -888,9 +942,9 @@ def simulate_single_game(
 
                 if turn >= ready_turn and rng_rolls.random() < min(0.94, 0.52 * river_visibility_boost * capture_vis_mult):
                     weights = np.array([
-                        3.4 if p.strategy == "hub_builder" and sub_idx == 0 else
-                        3.4 if p.strategy == "finisher" and sub_idx >= 1 else
-                        (2.8 + 0.6 * p.compass_peeks) if p.strategy == "shielded_arb" else
+                        4.0 if p.strategy == "hub_builder" and sub_idx == 0 else
+                        3.35 if p.strategy == "finisher" and sub_idx >= 1 else
+                        (2.35 + 0.42 * p.compass_peeks) if p.strategy == "shielded_arb" else
                         (2.2 if p.strategy == "constructive" else 0.10)
                         for p in players
                     ])
@@ -899,10 +953,26 @@ def simulate_single_game(
                     initiator = players[init_idx]
                     mana_active_this_turn[init_idx] = True
 
-                    d20_hazard = int(rng_rolls.integers(1, 21)) + 3 * initiator.compass_peeks + n01_bonus + n04_shield - h01_pen
-                    vuln_cutoff = int(round((6 if not front_foil else (4 if (turn % 3 == 0 and not rear_foil) else 2)) * (0.35 + 0.65 * psi)))
-                    amber_rescued = n07_milgrom and (d20_hazard >= vuln_cutoff - 3) and initiator.wealth >= 0.5
-                    saved_by_window = (table_mode in ("mixed", "balanced")) and (rng_rolls.random() < (0.84 if psi >= 0.8 else 0.94))
+                    earned_m_tot = sum(px.init_mana + px.royalty_mana for px in players if px.strategy != "feral_spoiler")
+                    mana_trust = float(np.tanh(earned_m_tot / 42.0 + 1.5 * sum(px.pdsa_bonus for px in players)))
+                    thin_mode = (not cfg.coasian_trading_enabled) and (not n07_milgrom)
+                    # Under Thin scalar bargaining (no Coasian trade & no N:07), rising backlog psi pushes Bay 2/3 onto Fool's Gold cliffs!
+                    thin_backlog_wall = int(round(13.5 * psi * (0.65 if sub_idx == 1 else (1.05 if sub_idx == 2 else 0.25)))) if thin_mode else (
+                        int(round(4.5 * psi * (1.0 - 0.65 * syn_keep))) if not n07_milgrom else 0
+                    )
+                    thick_mana_relief = int(round(4.0 * mana_trust * syn_keep)) if n07_milgrom else 0
+                    compass_gain = 1 if thin_mode else 3
+                    d20_hazard = int(rng_rolls.integers(1, 21)) + compass_gain * initiator.compass_peeks + n01_bonus + n04_shield - h01_pen + thick_mana_relief
+                    base_cut = 6 if not front_foil else (5 if (turn % 3 == 0 and not rear_foil) else 3)
+                    vuln_cutoff = int(round(base_cut * (0.35 + 0.65 * psi))) + thin_backlog_wall
+                    amber_rescued = n07_milgrom and (d20_hazard >= vuln_cutoff - int(round(2 + 3 * mana_trust * syn_keep))) and initiator.wealth >= 0.5
+                    if thin_mode:
+                        win_save_prob = max(0.02, 0.78 * ((1.0 - 0.92 * psi) ** 2))
+                    elif not n07_milgrom:
+                        win_save_prob = max(0.18, (0.48 + 0.24 * mana_trust) * syn_keep)
+                    else:
+                        win_save_prob = (0.56 + 0.36 * mana_trust * syn_keep) if psi >= 0.8 else 0.94
+                    saved_by_window = (table_mode in ("mixed", "balanced")) and (rng_rolls.random() < win_save_prob)
 
                     if d20_hazard > vuln_cutoff or amber_rescued or saved_by_window:
                         if amber_rescued and d20_hazard <= vuln_cutoff:
@@ -919,17 +989,21 @@ def simulate_single_game(
                                 sp.capture_pillars.discard(stripped_pillar)
                                 sp.vault_cards = [vc for vc in sp.vault_cards if BOSS_TRAP_META[vc][0] != stripped_pillar]
 
-                        mu = 1.25 if n_done == 1 else (1.75 if n_done == 2 else 2.20)
+                        base_mu = 1.15 if n_done == 1 else (1.48 if n_done == 2 else 1.82)
+                        mu = 1.0 + (base_mu - 1.0) * syn_keep
                         if n_done == 2:
                             ss_regime = 1
                         elif n_done == 3:
                             ss_regime = 2
                             ss2_turn = min(ss2_turn, turn)
 
-                        init_card_mana = cfg.tier_mana[sub_idx] + (1.5 if (sub_idx == 0 and n03_heckman) else 0.0)
+                        init_card_mana = cfg.tier_mana[sub_idx] + (1.0 * syn_keep if (sub_idx == 0 and n03_heckman) else 0.0)
                         combo_sum = init_card_mana + cfg.tier_mana[0] + cfg.tier_mana[min(2, sub_idx)]
-                        initiator.mana += mu * combo_sum
-                        initiator.init_mana += mu * combo_sum
+                        direct_part = combo_sum
+                        wedge_part = (mu - 1.0) * combo_sum
+                        initiator.mana += direct_part + wedge_part
+                        initiator.init_mana += direct_part
+                        initiator.legacy_mana += wedge_part
                         initiator.wealth = max(0.0, initiator.wealth - drag_cost)
 
                         if sub_idx == 0:
@@ -946,8 +1020,8 @@ def simulate_single_game(
                                 hub_c = min(2, sum(1 for t in other.river_tiers_enacted if t == 0))
                                 r_tier = other.river_tiers_enacted[0] if other.river_tiers_enacted else 0
                                 base_roy = cfg.hub_royalty_mana if r_tier == 0 else cfg.bridge_royalty_mana
-                                foundation_dividend = (1.6 * hub_c) if n_done >= 2 else 0.0
-                                royalty = base_roy * (1.5 if n_done >= 2 else 1.0) + foundation_dividend
+                                foundation_dividend = (1.15 * syn_keep * hub_c) if n_done >= 2 else 0.0
+                                royalty = base_roy * (1.0 + 0.35 * syn_keep if n_done >= 2 else 1.0) + foundation_dividend
                                 other.mana += royalty
                                 other.royalty_mana += royalty
                                 mana_active_this_turn[other_idx] = True
@@ -964,15 +1038,15 @@ def simulate_single_game(
                         initiator.mana -= stake_lost
                         initiator.forfeit_mana += stake_lost
 
-        # Standard Turn Combos, N:03 Heckman Cross-Gate Synergy, & +3 Mana Inverse-Hub Royalties
+        # Standard Turn Combos, N:03 Heckman Cross-Gate Synergy (~1.9x lift -> 31.7% wedge share), & Inverse-Hub Royalties
         royalty_triggers_this_turn = [0] * n_p
-        heckman_mult = 1.35 if n03_heckman else 1.0
+        heckman_mult = (1.0 + 0.42 * syn_keep) if n03_heckman else 1.0
         for p_idx, p in enumerate(players):
             if p.strategy not in ("bystander", "feral_spoiler"):
                 c12 = slot_coverage(p.slot_stacks["G12_TAMARIKI"], singleton_mode)
                 c3 = slot_coverage(p.slot_stacks["G3_MENTOR"], singleton_mode)
                 c5 = slot_coverage(p.slot_stacks["G5_GRANT"], singleton_mode)
-                cross_syn = heckman_mult * (0.45 * ((c12 * c3) ** 0.5) + 0.40 * ((c3 * c5) ** 0.5))
+                cross_syn = syn_keep * heckman_mult * (0.26 * ((c12 * c3) ** 0.5) + 0.22 * ((c3 * c5) ** 0.5))
                 if cross_syn > 0:
                     p.mana += cross_syn
                     p.royalty_mana += cross_syn
@@ -1089,7 +1163,7 @@ def simulate_single_game(
 
     gamma = 0.5 if ss_regime == 0 else (1.0 if ss_regime == 1 else 1.5 + 0.05 * max(0, cfg.n_turns - ss2_turn))
     if ss_regime == 2 and h09_survived:
-        gamma += 0.12
+        gamma += 0.02
     if n09_medallion:
         gamma += 0.10
 
@@ -1134,13 +1208,17 @@ def simulate_single_game(
         "p0_t1_tamariki": float(players[0].had_turn1_tamariki),
         "timely_g12": timely_g12,
         "full_3gate": full_3gate,
+        "isolated_mana_share": (
+            sum(p.init_mana for p in constructive_seats)
+            / max(1e-6, sum(p.init_mana + p.royalty_mana + p.legacy_mana for p in constructive_seats))
+        ),
         "mana_dyn": mana_dyn,
         "wealth_dyn": wealth_dyn,
     }
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Run Foils & Founders 20-Turn Monte Carlo Balance Suite (v2026.11e).")
+    ap = argparse.ArgumentParser(description="Run Foils & Founders 20-Turn Monte Carlo Balance Suite (v2026.12).")
     ap.add_argument("-n", "--n-games", type=int, default=5_000, help="Simulations per table config (default: 5000)")
     args = ap.parse_args()
 
@@ -1267,6 +1345,29 @@ def main() -> None:
             f"Moon={np.mean([r['moon_shot'] for r in r_era])*100:4.1f}% | "
             f"CrewScore={np.mean([r['crew_score'] for r in r_era]):5.1f} | "
             f"BeatFin={np.mean([r['beat_finland'] for r in r_era])*100:5.1f}%"
+        )
+
+    print("\n=== 5. V2026.12 RATIONALIZED ADDITIONALITY SHARE & CBAx SYNERGY HAIRCUT AUDIT ===")
+    iso_sh = np.mean([r["isolated_mana_share"] for r in res_4p]) * 100
+    print(
+        f"  Constructive Mana Attribution -> Isolated Direct={iso_sh:4.1f}% vs. Wedge/Royalty={100.0 - iso_sh:4.1f}% "
+        f"(IGWelfare Target: 68.3% Core / 61.8% w/ Arts vs. 31.7%-38.2% Wedges)"
+    )
+    for hc_lbl, hc_val in [
+        ("0% Haircut (Canonical 2026.12 Thick Compact)", 0.00),
+        ("30% CBAx Attribution Haircut (Doc 2T Stress)", 0.30),
+        ("50% Double Synergy Haircut (Extreme Stress)", 0.50),
+    ]:
+        c_hc = SimConfig(n_games=cfg.n_games, synergy_haircut=hc_val)
+        r_hc = [
+            simulate_single_game(None, c_hc, strat_4p, deck_counts=tranche_counts, game_seed=cfg.rng_seed + g)
+            for g in range(cfg.n_games)
+        ]
+        print(
+            f"  {hc_lbl:<48s} -> SS1+={np.mean([r['ss1_reached'] for r in r_hc])*100:5.1f}% | "
+            f"SS2={np.mean([r['ss2_reached'] for r in r_hc])*100:5.1f}% | "
+            f"Moon={np.mean([r['moon_shot'] for r in r_hc])*100:4.1f}% | "
+            f"CrewScore={np.mean([r['crew_score'] for r in r_hc]):5.1f}"
         )
 
 

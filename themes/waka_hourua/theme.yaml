@@ -1,6 +1,6 @@
 theme_id: waka_hourua
 theme_name: Te Waka Hourua — Being, Becoming, & Crossing Over
-version: '2026.11'
+version: '2026.12'
 license: CC-BY-SA-4.0
 fallback_chain:
 - generic
@@ -51,8 +51,8 @@ card_overrides:
         exiled across the Tasman. Roll 19–20: Surrounded by 200% Crown debt and broken whakapapa. Result: No matter
         what you roll, the waka founders.'
     - label: Te Waka Hourua Roll (SS1 -> SS2 — Sailing into Te Ao Mārama)
-      rule: 'Roll 1–20: All 20 whānau wealth groups thrive (+24.70% national wellbeing gain, Kaumātua Super lowered
-        to Age 64 in SS2, PAYE cut to 18.25%). Roll any number; the waka sails true.'
+      rule: 'Roll 1–20: All 20 whānau wealth groups thrive (+18% Core / +20% Arts-Enabled national wellbeing gain, 86.1%
+        living-cohort approval, Kaumātua Super lowered to Age 64 in SS2, PAYE cut to 18.25%). Roll any number; the waka sails true.'
     - label: 'Confirming the Fumble (Nat 1 Sub-Roll: 01:01 to 01:20)'
       rule: In SS0, all 20 sub-slices of the Bottom 5% face 52%–92% hardship risk in Te Pō and cost NZD 44k–180k/yr
         in reactive care/prisons. In SS2, all 20 faces are rescued (+23.5% to +38.4% CE gain, state care cut 94%,

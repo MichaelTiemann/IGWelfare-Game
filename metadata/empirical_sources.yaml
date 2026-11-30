@@ -1,5 +1,5 @@
-schema_version: '2026.11'
-companion_deck_version: '2026.11'
+schema_version: '2026.12'
+companion_deck_version: '2026.12'
 card_count_expected: 80
 primary_monograph_suite:
 - id: DOC_1A
@@ -466,7 +466,7 @@ new_zealand_empirical_anchors:
     toward >2%–3% GDP, high import-propensity Sector 5 procurement) [Ref 59].
   institution: New Zealand Ministry of Defence
   key_finding: Lifting defence from ~1.2% to 3.0% GDP (+NZD 8.0B/yr, 55%–70% import content, 0x domestic human-capital
-    return) crushes SS0 (-21.69% CE, 200% debt) but is carried cleanly on SS2 hydrofoils (+21.18% CE pre-NDC,
+    return) crushes SS0 (-21.69% CE, 200% debt) but is carried cleanly on shielded SS2 hydrofoils (+14.47% CE Core 50/50,
     31.5% debt) via ~NZD 14.5B/yr clean-exergy FX savings.
   cards_anchored:
   - B:14

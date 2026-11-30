@@ -1,5 +1,5 @@
 $schema: https://json-schema.org/draft/2020-12/schema
-title: Foils & Founders v2026.11 80-Card Fold-Over Study Deck Schema
+title: Foils & Founders v2026.12 80-Card Fold-Over Study Deck Schema
 type: object
 required:
 - study_cards

@@ -1,4 +1,4 @@
-# Blank v2026.11 Card PR Template (for decks/cards.yaml)
+# Blank v2026.12 Card PR Template (for decks/cards.yaml)
   - id: "P:09"
     name: "Card Title"
     deck: "wildcard"  # base | traps | resilience | kaupapa | nobel | orthodoxy | energy | wildcard

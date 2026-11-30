@@ -32,7 +32,7 @@ Pick up a 20-sided die (`1` to `20`, representing the 20 wealth vigintiles of Ao
   * Roll `5–18` and you face `3.10x` metropolitan housing stress, delayed family formation (`1.66 TFR`), PAYE taxes climbing toward `28.22%`, and emigrating children.
   * Roll `19–20` (even a `Nat 20`) and the macro board *still* collapses around you: net Crown debt spirals toward `200% of GDP`, core infrastructure fails, and your grandchildren move to Sydney. **There is no number you can roll that wins the game.**
 * **In the IGWelfare Scenario (`SS0 -> SS1 -> SS2` — Up on Foils / *Te Waka Hourua*):**
-  * **All 20 median wealth groups (`1` to `20`) are better off** (`+24.70% CE` pre-NDC national welfare gain [`+25.19%` on the 13-wave *Te Kāhui Waka* ledger], active `z_h` entrepreneurs ahead through `NZD 50M` net worth and breakeven at `NZD 140M`, Universal NZ Super lowered to **Age 64**, Crown Debt sunk to `21%–22%` of GDP, and working-age PAYE taxes cut by `-3.75 percentage points` down to **`18.25%`**). **Roll any number. You win.**
+  * **All 20 median wealth groups (`1` to `20`) are better off** (`+17.99% CE` Core 50/50 national welfare gain [`+19.88% CE` w/ Arts & Civic, `+319.7 kFTE` net jobs, `86.1%` living-cohort approval], active `z_h` entrepreneurs ahead through `NZD 50M` net worth and breakeven at `NZD 140M`, Universal NZ Super lowered to **Age 64**, Crown Debt sunk to `21%–22%` of GDP, and working-age PAYE taxes cut by `-3.75 percentage points` down to **`18.25%`**). **Roll any number. You win.**
 
 ---
 

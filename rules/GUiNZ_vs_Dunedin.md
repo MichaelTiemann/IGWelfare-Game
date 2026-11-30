@@ -1,4 +1,4 @@
-# Card `H:06` Tutorial: The 1972 Nostalgia Baseline (`Dunedin` vs. `GUiNZ`)
+# Card `H:03` Tutorial: The 1972 Nostalgia Baseline (`Dunedin` vs. `GUiNZ`)
 
 > **Monograph Integration Guide:**
 > * **Sections 1–2** are formatted for direct inclusion in **Document 1A (§3.6: *Historical Precedents & Cautionary Traps — The 1972 Nostalgia Baseline*)**.
@@ -17,12 +17,12 @@ New Zealand possesses two of the world's crown-jewel longitudinal birth-cohort s
 2. **Growing Up in New Zealand (`GUiNZ`, `n = 6,853`, born 2009–2010):**
    * **The Degraded Welfare & Housing Reality:** By the time the GUiNZ cohort was born in 2009–2010—and tracked through the *Now We Are 8*, *Now We Are 12*, and *Now We Are 15* waves—New Zealand's social safety net and housing market had undergone a structural phase shift:
      * **The 1991 *Mother of All Budgets* ("Ruthanasia"):** Abolished the universal Family Benefit, slashed core benefit rates by up to 25%, and replaced income-related state housing rents with market-rent accommodation supplements—subsidizing private landlords while locking low-income whānau into deep abatement traps.
-     * **The Untaxed Land Speculation Wave (`T:04` / `H:05`):** An untaxed NZD 1.6T residential property pool inflated Auckland and metro house-price-to-income multipliers to **`3.10x`** rural baselines, turning private rental housing into a precarious, high-churn sector.
+     * **The Untaxed Land Speculation Wave (`T:05` / `H:07`):** An untaxed NZD 1.6T residential property pool inflated Auckland and metro house-price-to-income multipliers to **`3.10x`** rural baselines, turning private rental housing into a precarious, high-churn sector.
      * **Residential Transience (`>45%` Churn):** Over **45% of GUiNZ children** born into private rentals moved two or more times before starting primary school at age 5, repeatedly severing connections to Plunket nurses, early childhood education (`ECE`) centres, and neighbourhood peer networks.
 
-### Why Orthodox Fiscal Baselines Fail (`H:06`)
+### Why Orthodox Fiscal Baselines Fail (`H:03`)
 
-When Treasury or social-agency models treat the **1972 Dunedin 22% cohort** as a static biological constant rather than an endogenous outcome of 1972 housing and welfare institutions, they commit **The 1972 Nostalgia Baseline Fallacy (`H:06`)**:
+When Treasury or social-agency models treat the **1972 Dunedin 22% cohort** as a static biological constant rather than an endogenous outcome of 1972 housing and welfare institutions, they commit **The 1972 Nostalgia Baseline Fallacy (`H:03`)**:
 * In `GUiNZ`, **14.3% of children** are trapped in severe, multi-wave material hardship and toxic stress from birth (`d20` rolls `1–3`), while an additional **15.7% of children** (`d20` rolls `4–6`) are pushed into the zero-cash-investment corner ($i_c = 0$) by `3.1x` metro rents, `2.8x` rural transport fuel costs, and chronic rental transience—expanding the vulnerable Gate 1 share from **22.0% (`d20` rolls 1–4)** to **30.0% (`d20` rolls 1–6)**.
 * By the *Now We Are 12* and *Now We Are 15* waves, this unbuffered cohort drift manifests as a **doubling of clinical youth anxiety and depression**, severe school alienation among neurodivergent and disabled rangatahi (`26%` school satisfaction vs. `43%` peers), and a surge in national remediation drag from **NZD 17.7B/yr** (1972 Dunedin weights) to **NZD 28.5B/yr** (2010 GUiNZ weights).
 
@@ -30,14 +30,14 @@ When Treasury or social-agency models treat the **1972 Dunedin 22% cohort** as a
 
 ## 2. Tabletop Comparison: 1972 Dunedin vs. 2010 GUiNZ vs. `SS2` Foil-Borne Package
 
-| Macroeconomic & Lifecycle Metric | 1972 Dunedin Baseline (`SS0` Optimistic) | 2010–2026 GUiNZ Reality (`H:06` Boss Active) | `SS2` Foil-Borne Counter (`B:01`+`B:02`+`B:05`+`E:02`) |
+| Macroeconomic & Lifecycle Metric | 1972 Dunedin Baseline (`SS0` Optimistic) | 2010–2026 GUiNZ Reality (`H:03` Boss Active) | `SS2` Foil-Borne Counter (`B:01`+`B:03`+`B:08`+`E:01`) |
 | :--- | :--- | :--- | :--- |
 | **Gate 1 Hardship Corner $\Pr(i_c = 0)$** | **22.0%** (`d20` Rolls 1–4) | **30.0%** (`d20` Rolls 1–6: `14.3%` acute + `15.7%` rent/churn) | **$\le$ 1.5%** (`d20` Sub-Roll `01:01` only) |
 | **Gate 1 $\to$ Gate 2 Self-Productivity Haircut** | `-6.0%` (High 1970s tenure stability) | **`-25.0%`** (`>45%` private rental transience before age 5) | **`0.0%`** (Rents cooled `-10.5%` + solar homes) |
 | **National Remediation Hull Drag (Exits 1, 2, 4)** | **NZD 17.7B/yr** | **NZD 28.5B/yr** (**`+NZD 10.8B/yr`** penalty) | **NZD 4.2B/yr** (`-75%` to `-85%` reduction) |
-| **Social Cohesion & Youth Mental Health** | Index **100.0** | Index **91.5** (`-8.5` pts; `2x` youth anxiety/distress) | Index **126.0** (`#1` global trust trajectory) |
-| **2050 Steady-State PAYE Income Tax Drift** | `22.0%` $\to$ **28.2%** | `22.0%` $\to$ **30.4%** (`+2.2 pp` extra tax creep) | Cut to **18.5%** (`-3.5 pp` below today) |
-| **`B:07` Year-5 ACC Actuarial Return Multiple** | **3.84x** (NZD 35.3B NPV) | **4.45x** (NZD 40.9B NPV when countered!) | **Locked in on Crown Balance Sheet** |
+| **Social Cohesion & Youth Mental Health** | Index **100.0** | Index **91.5** (`-8.5` pts; `2x` youth anxiety/distress) | Index **126.0–134.5** (`#1` global trust trajectory) |
+| **2050 Steady-State PAYE Income Tax Drift** | `22.0%` $\to$ **28.2%** | `22.0%` $\to$ **30.4%** (`+2.2 pp` extra tax creep) | Cut to **18.25%** (`-3.75 pp` below today, Super @ 64) |
+| **`B:09` Year-5 ACC Actuarial Return Multiple** | **3.84x** Compact (`2.26x` pure Stack-1, `psi* = 0.28`) | **4.45x** (NZD 40.9B NPV when countered!) | **Locked in on Crown Balance Sheet** |
 
 ---
 
@@ -63,13 +63,13 @@ Let $\nu_r(a_1, p_{h,r}^r) \in [0, 1]$ denote the probability of forced resident
 
 $$h_2(s_1) = A_1 \left[ \gamma_1 \big(1 - \zeta \nu_r(a_1, p_{h,r}^r)\big) h_1^{\phi_1} + (1 - \gamma_1) \left( G_{\text{ECE},1}^{\text{in-kind}} + \kappa_1 i_c^\star(s_1) + \omega_1 \tau_c w_1 h_1 \right)^{\phi_1} \right]^{\frac{\rho_1}{\phi_1}}, \qquad \phi_1 = -0.50$$
 
-### 3.3 Proof of the Supermodular Actuarial Dividend Under `B:01` + `B:05`
+### 3.3 Proof of the Supermodular Actuarial Dividend Under `B:01` + `B:08`
 
 Because Gate 1 inputs are strong complements ($\phi_1 = -0.50 < 0 \implies \sigma_1 = \frac{1}{1-\phi_1} = 0.67 < 1$), the cross-partial derivative of child readiness $h_2$ with respect to universal in-kind wraparound $G_{\text{ECE},1}^{\text{in-kind}}$ (`B:01`) and the probability of being trapped at the zero-cash corner $\Pr(i_c^\star = 0)$ is strictly positive:
 
 $$\frac{\partial^2 \mathbb{E}[h_2]}{\partial G_{\text{ECE},1}^{\text{in-kind}} \, \partial \Pr(i_c^\star = 0)} > 0 \quad \text{and} \quad \frac{\partial^2 \mathbb{E}[h_2]}{\partial G_{\text{ECE},1}^{\text{in-kind}} \, \partial (-\nu_r)} > 0$$
 
 Therefore:
-1. **Unbuffered Penalty (`H:06` Active in `SS0`):** Leaving `B:01` and `B:05` unplayed under the 2010 `GUiNZ` distribution increases annual fiscal remediation drag by:
+1. **Unbuffered Penalty (`H:03` Active in `SS0`):** Leaving `B:01` and `B:08` unplayed under the 2010 `GUiNZ` distribution increases annual fiscal remediation drag by:
    $$\Delta \mathcal{D}_{\text{GUiNZ}} = \sum_{x \in \{1,2,4\}} \int_{\mathcal{S}} C_x(s) \, d\Big(\mu_{2010}^{\text{GUiNZ}}(s) - \mu_{1972}^{\text{Dunedin}}(s)\Big) = +\text{NZD } 10.8\text{B/yr} \quad (\text{NZD } 17.7\text{B} \to \text{NZD } 28.5\text{B/yr})$$
-2. **Amplified Counter-Dividend (`B:01` + `B:02` + `B:05` Played):** Deploying `B:01` (NZD 13.0k/yr in-kind wraparound) alongside `B:05` (`-10.5%` rent cooling, eliminating transience $\nu_r \to 0$) and `B:02` (Gate 2 mentoring) rescues **both** the original 22% Dunedin tail and the newly squeezed Vigintiles 5–6 (`8%` GUiNZ cohort), lifting the Year-5 ACC Actuarial Return (`B:07`) from **`3.84x` to `4.45x`**!
+2. **Amplified Counter-Dividend (`B:01` + `B:03` + `B:08` Played):** Deploying `B:01` (NZD 13.0k/yr in-kind wraparound) alongside `B:08` (`-10.5%` rent cooling, eliminating transience $\nu_r \to 0$) and `B:03` (Gate 2–3 mentoring) rescues **both** the original 22% Dunedin tail and the newly squeezed Vigintiles 5–6 (`8%` GUiNZ cohort), lifting the Year-5 ACC Actuarial Return (`B:09`) from **`3.84x` to `4.45x`**!

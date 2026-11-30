@@ -872,10 +872,17 @@ def main() -> None:
         help="Directory containing theme folders (default: themes)",
     )
     parser.add_argument(
+        "-t",
         "--theme",
         type=str,
         default="generic",
-        help="Theme ID to render: generic | waka_hourua | foils_pakeha",
+        help="Theme ID to render: generic | waka_hourua (or waka) | foils_pakeha | all",
+    )
+    parser.add_argument(
+        "-a",
+        "--all",
+        action="store_true",
+        help="Render all 3 print themes (generic, waka_hourua, foils_pakeha)",
     )
     parser.add_argument(
         "--co2-pos",
@@ -904,35 +911,41 @@ def main() -> None:
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path("build/study_generic.html"),
-        help="Output HTML file path (default: build/study_generic.html)",
+        default=None,
+        help="Output HTML file path (default: build/study_<theme>.html)",
     )
     args = parser.parse_args()
+    if args.all:
+        args.theme = "all"
+    elif args.theme == "waka":
+        args.theme = "waka_hourua"
 
     cards_data = load_yaml(args.cards_yaml, required=True)
     study_data = load_yaml(args.study_yaml, required=True)
-    theme_cfg = resolve_theme_config(args.themes_dir, args.theme)
-
-    html_out = render_study_deck_html(
-        cards_data,
-        study_data,
-        theme_cfg,
-        args.themes_dir,
-        args.theme,
-        args.co2_pos,
-        args.back_orient,
-        args.all_cards,
-        args.standalone_copyright,
-        args.out,
-    )
-
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(html_out, encoding="utf-8")
     study_count = len(study_data.get("study_cards", []))
-    print(
-        f"[OK] Rendered {study_count} study cards + {(5 - study_count % 5) % 5} study wildcards "
-        f"(theme='{args.theme}', back_orient='{args.back_orient}') -> {args.out}"
-    )
+
+    themes_to_build = ["generic", "waka_hourua", "foils_pakeha"] if args.theme == "all" else [args.theme]
+    for th in themes_to_build:
+        out_path = args.out if (args.out is not None and len(themes_to_build) == 1) else Path(f"build/study_{th}.html")
+        theme_cfg = resolve_theme_config(args.themes_dir, th)
+        html_out = render_study_deck_html(
+            cards_data,
+            study_data,
+            theme_cfg,
+            args.themes_dir,
+            th,
+            args.co2_pos,
+            args.back_orient,
+            args.all_cards,
+            args.standalone_copyright,
+            out_path,
+        )
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(html_out, encoding="utf-8")
+        print(
+            f"[OK] Rendered {study_count} study cards + {(5 - study_count % 5) % 5} study wildcards "
+            f"(theme='{th}', back_orient='{args.back_orient}') -> {out_path}"
+        )
 
 
 if __name__ == "__main__":

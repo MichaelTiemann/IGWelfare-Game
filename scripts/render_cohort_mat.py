@@ -13,6 +13,7 @@ License: GPL-3.0-or-later / MIT
 """
 
 from __future__ import annotations
+import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -359,6 +360,8 @@ def build_cohort_svg() -> str:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Render SVG & HTML Player Cohort Mat (output/foils_and_founders_cohort_mat.{svg,html})")
+    ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     svg_content = build_cohort_svg()
     svg_path = OUT_DIR / "foils_and_founders_cohort_mat.svg"

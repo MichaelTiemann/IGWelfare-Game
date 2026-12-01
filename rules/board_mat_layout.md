@@ -64,6 +64,7 @@ Running across the middle of the mat ($860\text{ mm} \times 135\text{ mm}$) are 
 * **Top Exposure Badge:** Prints **`EXPOSE -> +1 GENEROSITY (WEALTH)`**, reminding players to collect 1 liquid Wealth token whenever they place a card face-up into the River during Phase II.
 * **Status Banner (Middle):** Cards waiting to be used sit in the upper half of the slot; once linked into an enacted combination (**Variant B Persistent Asset**), slide the card down $15\text{ mm}$ to reveal the gold **`ENACTED INFRASTRUCTURE (NON-RIVAL IDEA — N:06)`** header.
 * **Bottom Royalty Tracker:** Prints three checkboxes **`[ Roy 1 ]  [ Roy 2 ]  [ N:06 ]`**. Each time another player links that enacted River card in a combo during a turn, place a marker on a checkbox and pay $\mu \cdot m_i$ Mana to the owner (capped at 2 payouts/turn, or 3 if `N:06` is active; reset markers at the end of Phase IV).
+* ***Te Taura Whiri* Lashing Bank & Central Clearing Ring (`TOK:06`):** Alongside the River sit **4 reversible Lashing Bars** (*Hull A: Carbon Foil Strut* / *Hull B: Plaited Harakeke Lashing*). As River enactments $Q_t$ (`+3` w/ `N:01`) and Shared Earned Mana cross Tiers `1 -> 2 -> 3`, players flip bars from grey to gold and lay them across adjacent *Whānau* Mat borders (Tier 1 Dyadic Splice) or around the Zone-3 Clearing Ring (Tiers 2–3 Simultaneous Closed-Fist Package Clearing).
 
 ---
 

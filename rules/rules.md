@@ -89,8 +89,12 @@ At the start of every turn (**Phase A — Sunrise**), advance every character on
 
 ## 5. Core Subsystem Rules: Waves, Coalition Wedges, Tax Keys, Māra Kai & `K_whanau`
 
-### 5.1 Enacting Cards & Stepping the 13-Wave *Te Kāhui Waka* Track (`N:01` vs. `T:04`)
-* **Political/Commissioning Drag:** Enacting a new card to the River or advancing a wave echelon costs **`2 Wealth`** in `2–4` player games (**`3 Wealth`** in `5–6` player Big Table games, reduced back to `2 Wealth` once `K:10` is active; `-0.5 Wealth` with `N:02` *Coase Scalpel*) plus **staking `1 Mana` flat in Zone B**. Co-stakers may split the Wealth cost freely.
+### 5.1 Enacting Cards, *Te Taura Whiri* Lashing Tiers & Stepping the 13-Wave Track (`N:01` vs. `T:04`)
+* **Political/Commissioning Drag:** At **Tier 0 (Siloed Start)**, enacting a single card to the River or advancing a wave echelon costs **`2 Wealth`** in `2–4` player games (**`3 Wealth`** in `5–6` player Big Table games, reduced to `2 Wealth` once `K:10` is active; `-0.5 Wealth` with `N:02` *Coase Scalpel*) plus **staking `1 Mana` flat in Zone B**.
+* ***Te Taura Whiri* (4-Tier Arrow $\times$ Earned-Mana Package Bidding):** As enacted River cards $Q_t$ (`+3` virtual cards with `N:01`) and constructive **Shared Earned Mana** grow, flip the reversible **Taura Whiri Lashing Bars (`TOK:06`)** to bundle cards atomically and compress Political Drag:
+  * **Tier 1 — Dyadic Splice (`3+` River & `2P+` Earned Mana, or `N:01`/`N:02`):** Bridge two adjacent *Whānau* Mats to enact a **2-Card Pair** sharing **one** `0.75x` drag fee (`-0.55W` w/ `N:02`) + `+0.5` Wedge Mana each.
+  * **Tier 2 — Polycentric Closed-Fist Ring (`6+` River & `5P+` Earned Mana, or `N:05` at `4+` River & `3P+` Mana):** Up to 3 players simultaneously reveal palmed Wealth/`K:09` Elder Tokens (`1.5W`) to clear **1–3 Cards** at **`0.50x` drag** with **`H:02` Silo surcharges canceled**.
+  * **Tier 3 — Vickrey-Core Package Auction (`10+` River & `9P+` Earned Mana + `N:07` or `K:10`):** Simultaneous **4-Card cross-lane bundle** at **`0 Wealth` Political Drag**, refunding up to `1–2W` over-bid (**Vickrey Pivot Rebate**) to pivotal card contributors and sailing past single-Spoiler *Empty-Palm* bluffs. Losing Earned Mana (`T:01`/`T:07`) flips a Lashing Bar back to grey.
 * **Stepped Wave Thirds (`N:01` Default):** `B:01` (ECE), `B:03` (Mentoring), and `E:01` (Electrification) advance in **`1/3` regional steps**:
   * **ECE & Mentoring (`Waves 1–9`):** `Rural + Small` (`Waves 1–3`) $\to$ `Large` (`Waves 4–6`) $\to$ `Auckland` (`Waves 7–9`). Cuts surge congestion by **`88.9%`**, lifts `SS1` delivery yield to **`95.5%–96.8%`**, and places **`+1` Fleet Experience Counter (`L_m`)** per completed region (`+2` to the next Additionality D20 roll).
   * **Consecutive Provincial Electrification (`E:01`):** `Rural + Small` complete all 3 waves in **Turn 1 (`Waves 1–3`, `100%` coverage at Year 3, `-28%`/`-25%` off mandatory fuel floors)** $\to$ `Large` (`Waves 4–6`) $\to$ `Auckland` (`Waves 7–9`).
@@ -193,6 +197,7 @@ In economics classrooms, policy workshops, and community *wānanga*, teams use W
 * **Pūrākau (`K:02`):** Foundational cultural narratives encoding systems wisdom across generations.
 * **Te Kāhui Waka (`N:01`):** The 13-wave phased regional fleet rollout (`Rural+Small -> Large -> Auckland`).
 * **Te Kapehu Whetū (`B:13`):** The Polynesian star compass guiding our Two-Key `SS2` Orbital Launch (`Plans A, B, & C`).
+* **Te Taura Whiri (`N:01`, `N:02`, `N:05`, `N:07`, `K:10`):** *"The plaited harakeke lashing"*—the 4-tier deliberative bandwidth progression (`Siloed -> Dyadic Splice -> Polycentric Ring -> Vickrey-Core Package Auction`) powered by Arrow Learning-by-Doing $\times$ Shared Earned Mana.
 * **Tūrangawaewae (`B:06`):** *"A place to stand"*—cleared across the `20%` LVR cliff via Youth Capital Grants + cooled urban land (`B:08`).
 
 ### 9.2 Complete 80-Card `X:NN` Print & Reference Manifest (`Sheets 1–8`)

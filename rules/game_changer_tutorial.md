@@ -189,3 +189,18 @@ Energy expert [Saul Griffith](https://en.wikipedia.org/wiki/Saul_Griffith) has o
      * Imported fossil-fuel inflation disappears from the CPI basket;
      * Excess precautionary savings drag vanishes; and
      * The Reserve Bank (`K:07`) and the **2050 50/50 Debt-Sinking Protocol (`B:14`)** can lower equilibrium New Zealand interest rates by **60 to 100 basis points**—cutting mortgage stress for every young family and supercharging productive enterprise (`B:08`) across Aotearoa.
+
+---
+
+## 4. Worked Tabletop Walkthrough: Clearing `E:01–E:03` via *Te Taura Whiri* Closed-Fist Bidding (`Tiers 2 & 3`)
+
+How do players actually pass multi-card "Game Changer" bundles like `E:01 + E:02 + B:08` on the tabletop without bogging down in ten-minute sequential haggling—or getting held hostage by a Mode B Feral Spoiler? Through ***Te Taura Whiri* (4-Tier Arrow Learning-by-Doing $\times$ Earned-Mana Lashing)**:
+
+1. **Turn 6 — Tier-2 Polycentric Closed-Fist Clear (`4-Player` Table, `N:01` + `N:05` Active):**
+   * **Bandwidth Check:** `4` cards sit enacted in the River plus `N:01` (*Arrow–Deming*, worth `+3` virtual River cards $\Rightarrow Q_{\mathrm{eff}} = 7 \ge 6$), and the crew holds `21` Shared Earned Mana ($\ge 5P = 20$, or `N:05` *Ostrom*'s early `4+` River / `3P+` Mana unlock). Three **Taura Whiri Lashing Bars (`TOK:06`)** flip to gold.
+   * **Closed-Fist Bid:** `K:03` (Community Energy), `K:05` (Active Builder), and `K:07` (Treasury/RBNZ) place **`E:01` + `E:02` + `B:08`** into the Zone-3 Clearing Ring (combined card cost `3.0W`). Tier 2 cancels `H:02`'s ministry silo surcharge completely and cuts base Political Drag in half (`2.0W -> 1.0W`, minus `0.20W` for `N:05` = **`0.80W`**; total threshold = **`3.80W`**).
+   * **Simultaneous Reveal (*"Tahi, Rua, Toru — Whiri"*):** `K:03` opens their palm with `1.0W` + `1` `K:09` *Kaumātua* Experience Token (`= 2.5W` inside a lashed bundle), `K:05` reveals `1.0W`, and `K:07` reveals `0.5W`. Total = **`4.0W >= 3.80W`**—all three cards enact **atomically** before `T:05` land banking can split them.
+2. **Turn 11 — Tier-3 Vickrey-Core Clear Defeating an *Empty-Palm Spoiler Bluff* (`6-Player` Big Table, `N:07` or `K:10` Active):**
+   * **Bandwidth Check:** At a 6-player Big Table, sequential Tier-0 drag costs a punishing `3.0W` per card. By Turn 11, `9` enacted River cards + `N:01` give $Q_{\mathrm{eff}} = 12 \ge 10$, Shared Earned Mana hits `58` ($\ge 9P = 54$), and **`N:07` (*Milgrom–Wilson*)** (or **`K:10`**) unlocks **Tier 3 (*Te Taura Whiri*)**—flipping the 4th Lashing Bar to gold and dropping cross-lane Political Drag to **`0.0 Wealth`**.
+   * **The Spoiler's Trap vs. Vickrey Rebate:** Four players step into the ring around **`E:03` + `C:09` + `B:14`** (combined package threshold = **`4.0W`**, drag = **`0.0W`**), including Player 6 (a Mode B Feral Spoiler feigning cooperation). On the simultaneous palm reveal, P1 reveals `2.0W`, P2 reveals `1.5W` (`K:09` Elder Token), P3 reveals `1.5W`, and **P6 opens an Empty Palm (`0.0W` bluff)** hoping to collapse the deal.
+   * **Resolution (`0/30` Blocking Sub-Coalitions):** Because the three genuine builders revealed **`5.0W >= 4.0W`**, the bundle **sails straight past P6's bluff**, enacts immediately into `SS2`, **refunds the `1.0W` excess bid (`5.0W - 4.0W`) as a Vickrey Nearest-Core Pivot Rebate** to the pivotal card contributors (so generous bidders never get punished for bidding truthfully), and strips P6 of `1` River Royalty share for the round.

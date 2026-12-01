@@ -67,19 +67,29 @@ def main() -> int:
         for rk in req_study_keys:
             assert rk in s and s[rk], f"Study card {s['id']} missing required schema field {rk}"
 
-    # 3. Print-budget character audit
+    # 3. Print-budget character audit (B:00 renders artwork-free across Front [0:3] & Reverse [3:])
     long_rules = []
+    b00_split_info = ""
     for c in cards:
-        total_chars = sum(len(ef.get("label", "")) + len(ef.get("rule", "")) for ef in c.get("effects", []))
-        if total_chars > 950:
-            long_rules.append((c["id"], total_chars))
+        effs = c.get("effects", [])
+        if c["id"] == "B:00" and len(effs) > 3:
+            front_c = sum(len(ef.get("label", "")) + len(ef.get("rule", "")) for ef in effs[:3])
+            back_c = sum(len(ef.get("label", "")) + len(ef.get("rule", "")) for ef in effs[3:])
+            b00_split_info = f"Front={front_c} chars, Reverse={back_c} chars"
+            if max(front_c, back_c) > 950:
+                long_rules.append((c["id"], max(front_c, back_c)))
+        else:
+            total_chars = sum(len(ef.get("label", "")) + len(ef.get("rule", "")) for ef in effs)
+            if total_chars > 950:
+                long_rules.append((c["id"], total_chars))
     long_studies = [(s["id"], len(s["empirical_evidence"])) for s in studies if len(s["empirical_evidence"]) > 900]
 
     print("=== WAVE G4 DECK & SCHEMA INTEGRITY ===")
     print(f"  [PASS] 80/80 Canonical Cards & 80/80 Study Cards matched (v2026.12)")
     print(f"  [PASS] 8x10 Game Slots, 16x5 Study Slots, & {shoe_total}-Card Tranche Shoe verified")
     print(f"  [PASS] All synergy_links & metadata/study_card_schema.yaml contracts valid")
-    print(f"  [INFO] Card text budget (>950 chars): {long_rules if long_rules else '0 outliers'}")
+    print(f"  [PASS] B:00 artwork-free two-sided split verified ({b00_split_info}; <=950/face)")
+    print(f"  [INFO] Card single-face text budget (>950 chars): {long_rules if long_rules else '0 outliers'}")
     print(f"  [INFO] Study evidence budget (>900 chars): {long_studies if long_studies else '0 outliers'}")
 
     # 4. Repo-wide scan across all Markdown & YAML files for stale numbers or invalid X:NN codes

@@ -123,6 +123,7 @@ class SimConfig:
     finland_start: float = 88.0
     nz_start: float = 81.0
     rng_seed: int = 20261028
+    lashing_rule: bool = False
 
 
 @dataclass
@@ -290,13 +291,15 @@ def simulate_single_game(
     """
     if game_seed is not None:
         ss = np.random.SeedSequence(game_seed)
-        s_deals, s_rolls = ss.spawn(2)
+        s_deals, s_rolls, s_lash = ss.spawn(3)
         rng_deals = np.random.default_rng(s_deals)
         rng_rolls = np.random.default_rng(s_rolls)
+        rng_lash = np.random.default_rng(s_lash)
     else:
         assert rng is not None
         rng_deals = rng
         rng_rolls = rng
+        rng_lash = rng
 
     n_p = len(strategies)
     singleton_mode = not cfg.tranche_deck_enabled
@@ -376,9 +379,35 @@ def simulate_single_game(
         n08_doepke = "N:08" in enacted_river
         n09_medallion = "N:09" in enacted_river
 
+        n01_arrow = "N:01" in enacted_river
         royalty_cap = 3 if n06_romer else 2
-        h02_drag = 0.35 * psi if ("H:02" in active_hazards and not (n02_coase or n05_ostrom)) else 0.0
-        drag_cost = max(0.8, base_drag_cost + h02_drag - (0.50 if n02_coase else 0.0))
+        lash_tier = 0
+        if cfg.lashing_rule:
+            crew_cnt = max(1, sum(1 for px in players if px.strategy != "feral_spoiler"))
+            m_bar_turn = sum(px.init_mana + px.royalty_mana for px in players if px.strategy != "feral_spoiler") / crew_cnt
+            q_eff = len(enacted_river) + (3 if n01_arrow else 0)
+            if q_eff >= 10 and m_bar_turn >= 9.0 and (n07_milgrom or (ss_regime >= 2 and n05_ostrom)):
+                lash_tier = 3
+            elif (q_eff >= 6 and m_bar_turn >= 5.0) or (n05_ostrom and q_eff >= 4 and m_bar_turn >= 3.0):
+                lash_tier = 2
+            elif (q_eff >= 3 and m_bar_turn >= 2.0) or n01_arrow or n02_coase:
+                lash_tier = 1
+
+            if lash_tier >= 3:
+                h02_drag = 0.0
+                drag_cost = 0.0
+            elif lash_tier == 2:
+                h02_drag = 0.0
+                drag_cost = max(0.35, 0.50 * base_drag_cost - (0.20 if n05_ostrom else 0.0) - (0.15 if n02_coase else 0.0))
+            elif lash_tier == 1:
+                h02_drag = 0.18 * psi if ("H:02" in active_hazards and not (n02_coase or n05_ostrom)) else 0.0
+                drag_cost = max(0.45, 0.75 * base_drag_cost + h02_drag - (0.55 if n02_coase else 0.0) - (0.15 if n01_arrow else 0.0))
+            else:
+                h02_drag = 0.35 * psi if ("H:02" in active_hazards and not (n02_coase or n05_ostrom)) else 0.0
+                drag_cost = max(0.8, base_drag_cost + h02_drag - (0.50 if n02_coase else 0.0))
+        else:
+            h02_drag = 0.35 * psi if ("H:02" in active_hazards and not (n02_coase or n05_ostrom)) else 0.0
+            drag_cost = max(0.8, base_drag_cost + h02_drag - (0.50 if n02_coase else 0.0))
 
         # --- BOARD HEADWIND DRAW (Mode A / Shared Macro Environment) ---
         if turn % 2 == 1 and boss_shoe:
@@ -646,12 +675,28 @@ def simulate_single_game(
             arrow_pdsa_pool = sum(px.pdsa_bonus for px in players)
             delib_bandwidth = float(np.tanh(earned_table_mana / 38.0 + 1.8 * arrow_pdsa_pool))
             if p.strategy in ("hub_builder", "shielded_arb", "constructive") or (p.strategy == "finisher" and turn >= 4):
-                n07_pkg_ready = n07_milgrom and (p.wealth >= 1.6) and (rng_rolls.random() < (0.35 + 0.65 * delib_bandwidth))
-                max_plays = 2 if n07_pkg_ready else 1
+                if cfg.lashing_rule:
+                    if lash_tier >= 3:
+                        pkg_prob = (0.48 + 0.50 * delib_bandwidth) if n07_milgrom else (0.34 + 0.40 * delib_bandwidth)
+                        min_pkg_w = 1.25
+                    elif lash_tier == 2:
+                        pkg_prob = (0.26 + (0.22 if n05_ostrom else 0.0) + (0.10 if n01_arrow else 0.0) + (0.08 if n02_coase else 0.0)) * (0.45 + 0.55 * delib_bandwidth)
+                        min_pkg_w = 1.45
+                    elif lash_tier == 1:
+                        pkg_prob = (0.12 + (0.16 if n02_coase else 0.0) + (0.14 if n01_arrow else 0.0)) * (0.40 + 0.60 * delib_bandwidth)
+                        min_pkg_w = 1.55
+                    else:
+                        pkg_prob = 0.0
+                        min_pkg_w = 99.0
+                    pkg_ready = (p.wealth >= min_pkg_w) and (rng_lash.random() < min(0.95, pkg_prob))
+                    max_plays = 2 if pkg_ready else 1
+                else:
+                    n07_pkg_ready = n07_milgrom and (p.wealth >= 1.6) and (rng_rolls.random() < (0.35 + 0.65 * delib_bandwidth))
+                    max_plays = 2 if n07_pkg_ready else 1
                 played_any = False
 
                 for play_step in range(max_plays):
-                    pkg_disc = 0.25 if play_step == 1 else 0.0
+                    pkg_disc = (0.40 if (cfg.lashing_rule and lash_tier >= 3) else (0.32 if (cfg.lashing_rule and lash_tier == 2) else 0.25)) if play_step == 1 else 0.0
                     has_kaumatua = any(a >= 21 for a in p.ages)
                     nobel_cost = 0.0 if (p.strategy == "hub_builder" and has_kaumatua) else max(0.0, 0.55 - pkg_disc)
 
@@ -689,9 +734,10 @@ def simulate_single_game(
                         pioneer_bonus = 1.25 if (p.strategy == "hub_builder" and sl in ("G12_TAMARIKI", "G3_MENTOR")) else (
                             0.30 if (p.strategy == "finisher" and sl in ("G4_LAUNCH", "G5_GRANT")) else 0.0
                         )
-                        p.mana += (2.35 * mg + pioneer_bonus) * h06_mult
-                        p.init_mana += (2.35 * mg + pioneer_bonus) * h06_mult
-                        p.wealth += 0.35
+                        splice_wedge = (0.35 if (n02_coase or n01_arrow) else 0.20) if (cfg.lashing_rule and play_step == 1 and lash_tier >= 1) else 0.0
+                        p.mana += (2.35 * mg + pioneer_bonus + splice_wedge) * h06_mult
+                        p.init_mana += (2.35 * mg + pioneer_bonus + splice_wedge) * h06_mult
+                        p.wealth += 0.35 + (0.20 if (cfg.lashing_rule and play_step == 1 and lash_tier >= 3 and n07_milgrom) else 0.0)
                         mana_active_this_turn[p_i] = True
                         played_any = True
                         continue
@@ -933,8 +979,10 @@ def simulate_single_game(
         for sub_idx in range(3):
             if not subsystems_done[sub_idx]:
                 ready_turn = [2, 5, 9][sub_idx] + capture_turn_delay
-                if sub_idx == 2 and (table_compass > 0 or n07_milgrom):
-                    ready_turn = max(5, ready_turn - 1)  # Plan A Star-Compass / Clearinghouse acceleration!
+                if cfg.lashing_rule and sub_idx == 1 and lash_tier >= 2 and (n05_ostrom or (n01_arrow and n02_coase)):
+                    ready_turn = max(4, ready_turn - 1)  # Tier-2 Polycentric / Braided Splice Wing-Sail cadence
+                if sub_idx == 2 and (table_compass > 0 or n07_milgrom or (cfg.lashing_rule and lash_tier >= 2 and n05_ostrom and n01_arrow)):
+                    ready_turn = max(5, ready_turn - 1)  # Plan A Star-Compass / Clearinghouse / Taura Whiri acceleration
                 if table_mode == "hoarders":
                     ready_turn += 4
                 elif table_mode == "bystanders":
@@ -1004,7 +1052,8 @@ def simulate_single_game(
                         initiator.mana += direct_part + wedge_part
                         initiator.init_mana += direct_part
                         initiator.legacy_mana += wedge_part
-                        initiator.wealth = max(0.0, initiator.wealth - drag_cost)
+                        vickrey_rebate = 0.60 if (cfg.lashing_rule and lash_tier >= 3 and n07_milgrom) else 0.0
+                        initiator.wealth = max(0.0, initiator.wealth - drag_cost) + vickrey_rebate
 
                         if sub_idx == 0:
                             initiator.mana += cfg.abolish_impossible_bonus
@@ -1220,9 +1269,10 @@ def simulate_single_game(
 def main() -> None:
     ap = argparse.ArgumentParser(description="Run Foils & Founders 20-Turn Monte Carlo Balance Suite (v2026.12).")
     ap.add_argument("-n", "--n-games", type=int, default=5_000, help="Simulations per table config (default: 5000)")
+    ap.add_argument("--lashing-rule", action="store_true", help="Enable opt-in Te Taura Whiri (Arrow x Earned Mana 4-tier package bidding)")
     args = ap.parse_args()
 
-    cfg = SimConfig(n_games=args.n_games)
+    cfg = SimConfig(n_games=args.n_games, lashing_rule=args.lashing_rule)
     tranche_counts = load_deck_counts_from_yaml(singleton_override=False)
     total_play_shoe = sum(tranche_counts.values()) + len(BOSS_TRAP_META) + 3
 

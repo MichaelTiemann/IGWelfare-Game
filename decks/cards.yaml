@@ -1037,11 +1037,11 @@ cards:
     rule: When policy flips every 3 years, linear spreadsheets predict a 50% duty-cycle yield (~+9.0%
       CE)—cutting active off-diagonal Wedge Additionality in half (50%) and inflicting a 1-period (~22%)
       unbanked skill fade-out sawtooth.
-  - label: Low D20 Roll — 6-Year (Two-Term) Scissor-Blade (85% of Prize Destroyed -> +3.8% CE!)
+  - label: Low D20 Roll — 6-Yr Scissor-Blade & Lashing Demotion (84.2% Lost!)
     rule: 'A 6-Year On / 6-Year Off pendulum catches every birth cohort in the scissor blades: Cohort
-      A suffers 39.2% two-term adolescent fade-out; Cohort B misses Ages 0-5 completely; credibility collapses;
-      and 84.2% of the generational dividend is destroyed (~+2.84% CE Core)! Shield with B:09 + K:10 or
-      bank Durable Seals via E:05.'
+      A suffers 39.2% adolescent fade-out; Cohort B misses Ages 0-5 completely; 84.2% of the dividend
+      is destroyed (~+2.84% CE Core); AND eroding Shared Earned Mana flips 1 active Taura Whiri Lashing
+      Bar back to grey! Shield with B:09 + K:10 or bank via E:05.'
   flavor_text: Childhood is not a highway project that waits patiently on gravel while a two-term government
     stands down the road crew. Pause for six years, and you lose eighty-five percent of the harvest.
   empirical_anchor: Document 3 Part IV, Section 4.1–4.2 & Table 4.1 Rows B1 & B2 (+12% thin 50% duty cycle
@@ -1886,9 +1886,10 @@ cards:
   - T:01
   - T:07
   effects:
-  - label: Lash the Two Hulls Together (Kīato Supermodularity)
-    rule: While K:10 is in play, every participating Wayfinder shares its Innate Kaupapa ability across
-      co-stakers, and Subsystem Political Drag in 5–6 player Big Table games drops from 3.0 to 2.0 Wealth.
+  - label: Lash the Two Hulls Together (Kīato & Tier-3 Taura Whiri)
+    rule: While K:10 is in play, participating Wayfinders share Innate Kaupapa powers across co-stakers,
+      5–6P Big-Table Political Drag drops from 3.0 to 2.0W, AND K:10 unlocks Tier-3 Te Taura Whiri 4-card
+      Closed-Fist bundles (0W drag + Empty-Palm Spoiler immunity) at 10+ River & 9P+ Earned Mana!
   - label: Constitutional Entrenchment Against the 6-Year Pendulum
     rule: Opponents cannot play culture-war spoilers (T:01), adds +4 to all Political Stability D20 checks
       (locking out T:07's 6-year scissor-blade repeal), lifts Social Cohesion to 126 (C:02), and unlocks
@@ -1923,10 +1924,10 @@ cards:
   - T:04
   - T:07
   effects:
-  - label: Te Kāhui Waka Wave Thirds (89% Less Surge Drag!)
+  - label: Te Kāhui Waka Wave Thirds & +3 Virtual Lashing Learning!
     rule: Stepping B:01, B:03, & E:01 in 1/3 regional waves cuts surge drag 89% (Taylor OCR <= 15.3 bps),
-      places +1 Fleet Experience Counter (+2 to next B:12 roll), AND compounds with Earned Mana to widen
-      N:07's combinatorial package clearing bandwidth!
+      places +1 Fleet Experience Counter (+2 to next B:12 roll), AND counts as +3 virtual River cards
+      (Q_eff = Q_t + 3) on the Te Taura Whiri curve—unlocking Tier-1 Dyadic Splices (-0.15W drag)!
   - label: Deming–Fixsen 3–5 Yr Educator PDSA Loop
     rule: Matching NZ's ~5.5-yr kaiako/mentor staffing cycle drives commissioning friction from 28% down
       to 3.5% (gamma_learn = 0.45), lifting SS1 delivery yield above 96% and immunizing mentored hubs
@@ -1961,15 +1962,15 @@ cards:
   - T:05
   - H:02
   effects:
-  - label: Slash Intra-State Contracting Friction from 32% to <= 8%
-    rule: Exposes why six fragmented ministries writing arms-length New Public Management contracts burn
-      32% of social budgets on inter-agency compliance before a dollar reaches a child. Unites non-delegable
-      Crown stewardship with high-trust frontline partnership, compressing overhead to <= 8%, neutralizing
-      H:02, and reducing Subsystem Political Drag by -0.5 Wealth.
+  - label: Tier-1 Coasean Dyadic Splice & 32% -> <= 8% Silo Scalpel
+    rule: Six fragmented NPM ministries burn 32% of social budgets on inter-agency compliance before a
+      dollar reaches a child. Unites Crown stewardship with frontline partnership (<=8% overhead), cancels
+      H:02, cuts Political Drag by -0.55W, and unlocks Tier-1 Te Taura Whiri Dyadic Splices (two neighbours
+      enact a 2-card pair sharing one 0.75x drag fee + +0.35 Wedge Mana)!
   - label: Internalize Unbargainable Social Costs
     rule: Because toddlers and unborn cohorts cannot strike private market bargains (Coase, 1960), Crown
       administrative stewardship forces unpriced downstream externalities onto the active decision table—imposing
-      2x deadweight penalties on Feral Spoilers who block early prevention in favor of late crisis remediation.
+      2x deadweight penalties on Feral Spoilers who block early prevention.
   flavor_text: Markets cannot strike a bargain with a three-year-old, and six ministries writing arms-length
     contracts with each other aren't a market—they're a 32% transaction-cost tax. Unite Crown responsibility
     with high-trust frontline care so public stewardship actually reaches the whānau.
@@ -2071,11 +2072,11 @@ cards:
   - N:02
   - H:02
   effects:
-  - label: Defeat Both NPM Procurement Silos & Privatized Vouchers
-    rule: Proves that nested local commons backed by universal Crown funding outperform both siloed NPM
-      ministry contracts (H:02) and fragmented voucher markets. Scales B:03 (Tuakana–Teina Mentoring)
-      and C:04 (Marae/School Hubs) smoothly from the 17% vanguard to 65%+ national reach without bureaucratic
-      quality decay.
+  - label: Defeat NPM Silos & Unlock Tier-2 Polycentric Closed-Fist!
+    rule: 'Nested local commons backed by universal Crown funding outperform both siloed NPM contracts
+      (H:02) and voucher markets—scaling B:03 & C:04 from 17% to 65%+ reach AND unlocking Tier-2 Te Taura
+      Whiri Closed-Fist Clearing early (at 4+ River & 3P+ Earned Mana: up to 3 players palm Wealth/K:09
+      Tokens to clear 1–3 cards at 50% drag with H:02 canceled)!'
   - label: Cross-Table Commons Bonus
     rule: Whenever two players cooperate across the River on a community or food-hub card (C:04, C:09,
       K:09), both players gain +1 Mana (Variant B Commons Dividend).
@@ -2143,13 +2144,16 @@ cards:
   - E:04
   - K:07
   - K:08
+  - K:10
+  - N:01
+  - N:05
   - P:02
   effects:
-  - label: Cure the 'Fool's Gold' Mirage (99% Closure!)
+  - label: Tier-3 Vickrey-Core Package Auction (99.9% Real Closure!)
     rule: '1972 scalar splits cleared 82.4%; by 2026 (1.0x backlog), scalar OBEGAL hits 0.0% real closure
-      (96.4% cash mirages!). Scaled by Earned Mana + N:01 learning, Contingent Package Bids (''Assume
-      X -> Deliver U'') execute 2-card/Key/Tranche deals atomically and cap Spoiler ransoms at 1W (Vickrey-Nearest-Core:
-      0.000 BNZD shading)!'
+      (96.4% cash mirages!). At Tier 3 (10+ River w/ N:01 & 9P+ Earned Mana), unlocks 4-card Closed-Fist
+      Bundles at 0W Political Drag, refunds +0.60W–2W Vickrey Pivot Rebates to pivotal builders (0.000
+      BNZD shading), and sails past Empty-Palm Spoiler bluffs!'
   - label: Fiscal-Hawk Flip & Amber Shock Stabiliser
     rule: Flips Fiscal Hawks from 0% to 99.9% viable closure (96.3% under -30% CBAx haircut; 26.6% Privateer
       fault-tolerance). On C:01/H:09 shocks, auto-fires AMBER Two-Key stabilisers (70/30 debt tilt) for

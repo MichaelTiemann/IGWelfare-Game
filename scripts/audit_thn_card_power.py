@@ -86,7 +86,7 @@ def load_card_titles() -> Dict[str, str]:
     return {}
 
 
-def _run_ablation_worker(task: Tuple[str, Tuple[str, ...], int, int, Dict[str, int]]) -> Tuple[str, Tuple[str, ...], np.ndarray]:
+def _run_ablation_worker(task: Tuple[str, Tuple[str, ...], int, int, Dict[str, int], bool]) -> Tuple[str, Tuple[str, ...], np.ndarray]:
     """
     Top-level picklable worker for macOS `spawn` multiprocessing.
     Returns per-game array of shape (n_games, 6):
@@ -97,8 +97,8 @@ def _run_ablation_worker(task: Tuple[str, Tuple[str, ...], int, int, Dict[str, i
       col 4: spoiler_wealth (P4 final wealth)
       col 5: beat_finland (0/1)
     """
-    label, excluded_tuple, n_games, base_seed, base_counts = task
-    cfg = SimConfig(n_games=n_games, excluded_cards=frozenset(excluded_tuple), rng_seed=base_seed)
+    label, excluded_tuple, n_games, base_seed, base_counts, lashing_flag = task
+    cfg = SimConfig(n_games=n_games, excluded_cards=frozenset(excluded_tuple), rng_seed=base_seed, lashing_rule=lashing_flag)
     out = np.empty((n_games, 6), dtype=np.float64)
     for g in range(n_games):
         r = simulate_single_game(None, cfg, STRAT_4P, deck_counts=base_counts, game_seed=base_seed + g)
@@ -126,6 +126,8 @@ def main() -> None:
     ap.add_argument("-n", "--games", type=int, default=6_000, help="CRN-paired games per configuration (default: 6000)")
     ap.add_argument("-w", "--workers", type=int, default=max(1, (os.cpu_count() or 8) - 1), help="Worker processes")
     ap.add_argument("--all-th-pairs", action="store_true", help="Also run all 210 T/H x T/H pairs (301 configs total)")
+    ap.add_argument("--lashing-rule", action="store_true", help="Enable Te Taura Whiri 4-tier package-bidding rule")
+    ap.add_argument("--compare-lashing", action="store_true", help="Run paired CRN head-to-head comparison (Default OFF vs. --lashing-rule ON)")
     ap.add_argument("--seed", type=int, default=20261126, help="Base SeedSequence integer")
     args = ap.parse_args()
 
@@ -138,11 +140,55 @@ def main() -> None:
     th_all: List[str] = list(TRAP_IDS) + list(BOSS_IDS)
     th_pairs: List[Tuple[str, str]] = list(combinations(th_all, 2)) if args.all_th_pairs else CURATED_TH_PAIRS
 
-    tasks: List[Tuple[str, Tuple[str, ...], int, int, Dict[str, int]]] = [
-        ("BASELINE", (), args.games, args.seed, base_counts)
+    if args.compare_lashing:
+        cmp_cards = list(NOBEL_IDS) + ["H:01", "H:02", "T:00", "T:04", "T:06", "T:07", "H:08", "H:09"]
+        cmp_tasks: List[Tuple[str, Tuple[str, ...], int, int, Dict[str, int], bool]] = []
+        for l_flag, m_tag in [(False, "OFF"), (True, "ON")]:
+            cmp_tasks.append((f"{m_tag}:BASE", (), args.games, args.seed, base_counts, l_flag))
+            for cid in cmp_cards:
+                cmp_tasks.append((f"{m_tag}:{cid}", (cid,), args.games, args.seed, base_counts, l_flag))
+        print(
+            f"Launching Paired CRN Lashing Comparison: {len(cmp_tasks)} configs x {args.games:,} games "
+            f"= {len(cmp_tasks) * args.games:,} games across {args.workers} CPU workers..."
+        )
+        cmp_res: Dict[Tuple[bool, Tuple[str, ...]], np.ndarray] = {}
+        with ProcessPoolExecutor(max_workers=args.workers) as pool:
+            for lbl, excl_t, arr in pool.map(_run_ablation_worker, cmp_tasks, chunksize=1):
+                is_on = lbl.startswith("ON:")
+                cmp_res[(is_on, tuple(sorted(excl_t)))] = arr
+        b_off, b_on = cmp_res[(False, ())], cmp_res[(True, ())]
+        m_off, m_on = b_off.mean(axis=0), b_on.mean(axis=0)
+        d_base, se_base = paired_delta(b_on, b_off)
+        print("\n=== PAIRED CRN HEADLINE SHIFT (LASHING ON - DEFAULT OFF, IDENTICAL SEEDS) ===")
+        print(f"  DEFAULT OFF : SS2={m_off[0]:5.2f}% | SS2_Turn={m_off[1]:5.2f} | Moon={m_off[2]:5.2f}% | CrewScore={m_off[3]:6.2f} | SpWlth={m_off[4]:5.2f} | BeatFI={m_off[5]:5.2f}%")
+        print(f"  LASHING ON  : SS2={m_on[0]:5.2f}% | SS2_Turn={m_on[1]:5.2f} | Moon={m_on[2]:5.2f}% | CrewScore={m_on[3]:6.2f} | SpWlth={m_on[4]:5.2f} | BeatFI={m_on[5]:5.2f}%")
+        print(f"  PAIRED DIFF : dSS2={d_base[0]:+5.2f}% | dTurn={d_base[1]:+5.2f} (+/-{se_base[1]:4.2f}) | dMoon={d_base[2]:+5.2f}% | dCrew={d_base[3]:+6.2f} (+/-{se_base[3]:4.2f}) | dSpW={d_base[4]:+5.2f}")
+        print("\n=== SUITE N & KEY COUNTER-BOSS MARGINAL POWER SHIFT (OFF vs. LASHING ON) ===")
+        print(f"{'Card':<6s} {'Title':<32s} | {'Pwr_OFF':>8s} {'Pwr_ON':>8s} {'dPwr':>8s} | {'dTurn_OFF':>9s} {'dTurn_ON':>9s} | {'dCrew_OFF':>9s} {'dCrew_ON':>9s}")
+        print("-" * 116)
+        for cid in cmp_cards:
+            dm_off, _ = paired_delta(b_off, cmp_res[(False, (cid,))])
+            dm_on, _ = paired_delta(b_on, cmp_res[(True, (cid,))])
+            if cid in NOBEL_IDS:
+                p_off = dm_off[3] + 1.5 * dm_off[0] - 1.2 * dm_off[2] - 2.0 * dm_off[1]
+                p_on = dm_on[3] + 1.5 * dm_on[0] - 1.2 * dm_on[2] - 2.0 * dm_on[1]
+                tag = ""
+            else:
+                p_off = -dm_off[3] + 2.0 * dm_off[2] + 0.8 * dm_off[4] - 1.5 * dm_off[0]
+                p_on = -dm_on[3] + 2.0 * dm_on[2] + 0.8 * dm_on[4] - 1.5 * dm_on[0]
+                tag = "[Threat]"
+            t_str = (f"{titles.get(cid, '')} {tag}").strip()[:32]
+            print(
+                f"{cid:<6s} {t_str:<32s} | {p_off:+8.2f} {p_on:+8.2f} {p_on - p_off:+8.2f} | "
+                f"{dm_off[1]:+9.2f} {dm_on[1]:+9.2f} | {dm_off[3]:+9.2f} {dm_on[3]:+9.2f}"
+            )
+        return
+
+    tasks: List[Tuple[str, Tuple[str, ...], int, int, Dict[str, int], bool]] = [
+        ("BASELINE", (), args.games, args.seed, base_counts, args.lashing_rule)
     ]
     for cid in single_cards:
-        tasks.append((f"1:{cid}", (cid,), args.games, args.seed, base_counts))
+        tasks.append((f"1:{cid}", (cid,), args.games, args.seed, base_counts, args.lashing_rule))
 
     seen_pairs = set()
     for grp, plist in [("NN", nobel_pairs), ("TH", th_pairs), ("NH", COUNTER_NH_PAIRS)]:
@@ -150,7 +196,7 @@ def main() -> None:
             key = tuple(sorted((a, b)))
             if key not in seen_pairs:
                 seen_pairs.add(key)
-                tasks.append((f"2:{grp}:{a}+{b}", (a, b), args.games, args.seed, base_counts))
+                tasks.append((f"2:{grp}:{a}+{b}", (a, b), args.games, args.seed, base_counts, args.lashing_rule))
 
     total_sims = len(tasks) * args.games
     print(

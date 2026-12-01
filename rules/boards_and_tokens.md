@@ -9,7 +9,7 @@ In *Foils & Founders*, wealth is never reduced to a pile of monopoly cash, and p
 
 ---
 
-## 1. The Five Double-Sided Token Types (`SS0` Liability $\leftrightarrow$ `SS2` Endowment)
+## 1. The Six Double-Sided Token Types (`SS0` Liability $\leftrightarrow$ `SS2` Endowment)
 
 Because the core insight of the monograph is **structural conversion**—turning reactive crisis drag into human capability, dormant land hoarding into active enterprise, and fossil-fuel volatility into a solar endowment—every token in the game is **double-sided**:
 
@@ -20,6 +20,7 @@ Because the core insight of the monograph is **structural conversion**—turning
 | **`TOK:03` Obligation & Ledger Cubes** *(To Whom & How Much)* | 🩸 **Unfunded Liability & Hull Drag Cube:** Owed to *Mokopuna* (`200%` Crown debt path), Banks (`+60 bps`), Foreign Oil (`NZD 20B/yr`), and Reactive Care (`Exits 1, 2, 4`). | 🛡️ **Actuarial Asset & 50/50 Sinking Cube:** Books `3.84x` Year-5 return (`NZD 35.25B`) and locks surpluses 50/50 into Debt Sinking & Grid Armor. | Flip from 🩸 to 🛡️ by playing **`B:09`** (ACC Actuarial Time-Bend) + **`N:04`** in `SS1`, and **`B:14` + `B:15`** (The 2050 50/50 Stabilizer) in `SS2`. |
 | **`TOK:04` *Mana*, *Ako*, & Cohesion Stars** *(Social & Care Capital)* | 🌪️ ***Mana* Eroded / Outrage Drag (`T:01`):** Spawned when cohorts are left stunted or exiled (`H:04`). Depresses trust to `40%` and adds `+25%` justice drag. | ✨ ***Mana* Created / *Whanaungatanga* Star:** Tracks `+NZD 15.3k` crowded-in parental care, reciprocal *Ako*, and high institutional trust (`126.0–134.5`). | Flip from 🌪️ to ✨ via **`B:01`** + **`B:03`** + **`C:05`** (Finnish *Monilukutaito* inoculation) + **`K:10`** (*Kotahitanga* alliance). |
 | **`TOK:05` *Ngā Kete o te Wānanga*** *(Knowledge & Legacy Baskets)* | 📦 **Exiled / Siloed IP (`Exit 3`):** Brain-drained to Australia (`19.3%–23.4%` metro loss under `H:04`) or lost when elders are trapped in survival mode (`H:05`). | 🧺 **Open-Source Wisdom & Tech Token (`K:09` + `N:06`):** Non-rival collective intelligence that multiplies domestic innovation (`1.8x` spillover)! | Generated every turn by dignified ***Kaumātua* (`K:09`)** with Universal NZ Super (`65` in `SS1` -> **`64` in `SS2` via `B:15`**) and retained Founders (`B:06`). |
+| **`TOK:06` *Taura Whiri* Lashing Bars** *(Deliberative Package Bandwidth)* | ⛓️ **Siloed Bilateral Friction (`Tier 0` / `H:02`):** Sequential 1-card haggling with full `2W–3W` Political Drag and `+32%` NPM silo friction; vulnerable to `T:00` holdouts. | 🪢 **Braided Package Lashing (`Tiers 1–3`):** Bridges *Whānau* Mats for atomic `2 -> 3 -> 4`-card Closed-Fist packages (`0W` Tier-3 drag + Vickrey Pivot Rebate). | Flip 1 bar at **Tier 1** (`3+` River & `2P+` Mana or `N:01`/`N:02`), 3 at **Tier 2** (`6+` River & `5P+` Mana or `N:05`), and all 4 at **Tier 3** (`10+` River & `9P+` Mana + `N:07`/`K:10`). |
 
 ---
 

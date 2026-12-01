@@ -834,9 +834,9 @@ study_cards:
     ECE then hits Ages 6-14 during a 6-year repeal—losing 39.2% of unbanked gains inside the phi_2 = -0.95
     bottleneck—while Cohort B misses Ages 0-5 completely, NMP cash-OBEGAL panic aborts inside the Years
     1-8 trough, and 84.2% of the generational dividend is destroyed.
-  tabletop_bridge: Every 3rd turn (Years 1–16), deep unshielded J-curve deficits penalize the D20 Political
-    Stability roll—forcing players to choose between spending Mana/Wealth to entrench stability (B:09,
-    K:02, K:10) vs. gambling on private returns.
+  tabletop_bridge: Every 3rd turn (Years 1–16), unshielded J-curve deficits penalize the D20 Political
+    Stability roll—and eroding Shared Earned Mana flips an active Te Taura Whiri Lashing Bar back to grey
+    (CRN ThreatIdx +2.38 -> +2.90; dCrew -2.59) unless entrenched via B:09 + K:10 or E:05.
   references:
   - Bailey et al. (2017) [Ref 15]
   - Cunha et al. (2010) [Ref 11]
@@ -1599,9 +1599,9 @@ study_cards:
     Pivot Rule eliminates strategic shading (0.000 BNZD vs. +1.06B-1.53B under split-the-slack). Grounded
     in Te Tiriti partnership (kīato spars), even a captured 5th lane cannot force fire-sales and preserves
     52%-78% of gains via 4-of-5 quarantine.
-  tabletop_bridge: 'Requires 3+ active Wayfinders: shares Innate Kaupapa powers across co-stakers, cuts
-    5–6 player Big-Table Political Drag from 3.0 to 2.0 Wealth, and adds +4 to Political Stability rolls
-    to lock out T:07.'
+  tabletop_bridge: 'Requires 3+ active Wayfinders: shares Innate Kaupapa powers, cuts 5–6P Big-Table
+    Political Drag from 3.0 to 2.0W, unlocks Tier-3 Te Taura Whiri 4-card Closed-Fist clearing at 0W drag
+    (sailing past Empty-Palm Spoiler bluffs), and adds +4 to Political Stability rolls vs. T:07.'
   references:
   - Waitangi Tribunal Wai 2575 & Wai 2915
   - Topkis (1998)
@@ -1630,13 +1630,12 @@ study_cards:
   - 'Time-averaged SS1 delivery yield eta_k^{SS1}: [0.955..0.968] (Te Kāhui Waka) vs. [0.795..0.835] (SingleShot)'
   empirical_evidence: 'Arrow (1962) proved productive capability accumulates through cumulative operational
     experience rather than static blueprints. Stepping reform in regional thirds avoids 88.9% of peak
-    workforce congestion and cuts early fiscal exposure by 75%, keeping Crown Debt''s Year-6 apogee to
-    just 43.36% of GDP (vs. 42.0% baseline). Pedagogically, Foils & Founders applies Arrow''s theorem
-    to civic governance: citizens and Ministers learn general-equilibrium physics by doing on cardboard
-    first.'
+    workforce congestion and keeps Year-6 Crown Debt to 43.36% of GDP (vs. 42.0% baseline). Under Te Taura
+    Whiri, N:01 adds +3 virtual River enactments (Q_eff = Q_t + 3) inside Lambda_t = (1 + kappa_A ln(1
+    + Q_eff)) * m_bar_t, lifting N:01''s 216k-game CRN constructive PowerIdx by +105% (+2.34 -> +4.79).'
   tabletop_bridge: Rewards 1/3 regional wave steps with +1 Fleet Experience Counter (+2 to next B:12 D20
-    roll) while avoiding T:04's +248.5 bps Taylor OCR surge and NZD 3.8B grant waste—and compounds with
-    Earned Mana to widen N:07's combinatorial package-clearing bandwidth as the crew learns by doing!
+    roll), avoids T:04's +248.5 bps OCR surge, and adds +3 virtual River cards toward Te Taura Whiri Lashing
+    Tiers—immediately unlocking Tier-1 Dyadic Splices (-0.15W drag)!
   references:
   - Arrow (1962, RES; 1972 Nobel)
   - Lucas (1967) & Hayashi (1982)
@@ -1673,8 +1672,9 @@ study_cards:
     compliance friction consumes nearly a third of nominal spending, while short-term budgets treat adult
     hospital and justice costs (Nodes 22–25) as ''external'' to education. High-trust relational commissioning
     collapses tau_agency and puts all 6 gates on one Coasean ledger.'
-  tabletop_bridge: Neutralizes H:02 (Siloed NPM Procurement Bottleneck), cuts Subsystem Political Drag
-    by -0.5 Wealth, and imposes 2x deadweight penalties on Feral Spoilers who block early prevention.
+  tabletop_bridge: Neutralizes H:02, cuts Political Drag by -0.55W, and unlocks Tier-1 Te Taura Whiri
+    Dyadic Splices (two adjacent mats enact a 2-card pair at 0.75x drag + +0.35 Wedge Mana; +69% CRN PowerIdx
+    lift, dCrew +0.99 -> +1.90) while penalizing Feral Spoilers 2x.
   references:
   - Coase (1937, Economica; 1960, JLE; 1991 Nobel)
   - MartinJenkins & Barnardos [Ref 37]
@@ -1767,8 +1767,9 @@ study_cards:
     distant state agencies cannot substitute 1-for-1 for whānau and community trust because positive relational
     grounding (K_whanau^+) gates mentoring uptake M_trust from 45% to 100% efficacy. Devolving delivery
     to local commons scales quality without bureaucratic decay.'
-  tabletop_bridge: Scales B:03 and C:04 from the 17.3% vanguard to 65%+ reach while paying both cooperating
-    players a +1 Mana Commons Dividend whenever they partner across the River.
+  tabletop_bridge: 'Scales B:03 & C:04 from 17.3% to 65%+ reach, pays +1 Mana Commons Dividends, and unlocks
+    Tier-2 Te Taura Whiri Closed-Fist Clearing early (at Q_eff >= 4 & 3P+ Mana: 3 players simultaneously
+    clear 1–3 cards at 50% drag w/ H:02 canceled; CRN PowerIdx +8.39 -> +9.73).'
   references:
   - Ostrom (1990; 2010 AER Nobel)
   - Berryman & Eley (2019) [Ref 18]
@@ -1809,40 +1810,38 @@ study_cards:
   - Doc 2A Sec 1.1 & 2.2
   - Doc 2B Sec 6.3 & 7.1
 - id: N:07
-  name: Deming–Fixsen 3–5 Year Practitioner Staffing-Cycle Engine
+  name: 'Paul Milgrom & Robert Wilson: Combinatorial Package Clearinghouse (2020)'
   deck: nobel
   a3_study_sheet: 11
   a3_study_slot: 5
-  economic_concept: Milgrom-Wilson Combinatorial Clearinghouse, Strategy-Proof Vickrey-Nearest-Core ([2B-Prop-Core1])
+  economic_concept: Tier-3 Te Taura Whiri Package Clearinghouse, Vickrey-Nearest-Core ([2B-Prop-Core1])
     & 99.9% Homotopy
   vfi_module: src/ledgers/Compute_Assembly_Clearinghouse_Ledger.m, Compute_ThickVsThin_Auction_ABM.m &
     src/ledgers/Compute_Contract_Shock_Sensitivity_Ledger.m
-  key_equation: u^* in C_clear(lambda)  with  0/30 Blocking Coalitions & max_{delta_r>0} Delta V_r^{Vickrey}(delta_r)
-    = 0.000 BNZD;  99.9% Viable Closure (96.3% @ -30% CBAx)
-  key_equation_latex: \mathbf{u}^{\star} \in \mathcal{C}_{\mathrm{clear}}(\lambda), \quad \mathrm{Blocking}
-    = 0/30, \quad \max_{\delta_r > 0}\Delta V_r^{\mathrm{core}}(\delta_r) = 0.000\;\mathrm{BNZD} \;\;
-    (99.9\%\;\mathrm{viable},\;96.3\%\;@-30\%)
+  key_equation: u^* in C_clear(lambda)  with  tau_drag(Tier 3) = 0W,  r_i = min(r_bar, Sum b_j - C_pkg),  0/30
+    Blocking & 0.000 BNZD Shading
+  key_equation_latex: \mathbf{u}^{\star} \in \mathcal{C}_{\mathrm{clear}}(\lambda), \quad \tau_{\mathrm{drag}}(\ell=3)=0,
+    \quad r_i = \min\left(\bar{r}, \sum_j b_j - C_{\mathrm{pkg}}\right) \;\; (0/30\;\mathrm{blocking},\;99.9\%\;\mathrm{viable})
   key_parameters:
   - '1972->2026 Backlog Homotopy (N=4,000 ABM): Thin scalar closure collapses 82.4% (1972) -> 23.7% (1995)
     -> 1.6% (2010) -> 0.0% (2026, vs. 96.4% cash mirages!)'
   - 'Thick 15-contract clearinghouse (K01-K15): 99.9% viable closure across all 6 personas, 96.3% under
     -30% CBAx haircut, and 60.0% under -50% double haircut'
-  - 'Vickrey-Nearest-Core Pivot Rule ([2B-Prop-Core1]): cuts strategic threshold-shading rent from +NZD
-    1.06B-1.53B down to 0.000 BNZD (truthful delta* = 0)'
+  - 'Vickrey-Nearest-Core Pivot Rebate ([2B-Prop-Core1]): cuts strategic shading from +NZD 1.06B-1.53B
+    to 0.000 BNZD & decompresses CRN PowerIdx (+31.93 -> +25.45) across N:01/N:02/N:05'
   empirical_evidence: Document 1F, Document 2T Section T6.3, and Proposition [2B-Prop-Core1] prove why
     postwar scalar compromise broke after 2000 (0.0% real closure vs. 96.4% cash mirages) and how a Thick
     15-contract combinatorial clearinghouse restores 99.9% viable closure (96.3% under Treasury's 30%
-    CBAx haircut), eliminates shading via Vickrey-Nearest-Core pricing, and survives 1.25-sigma SOE shocks
-    at 99.9% via AMBER Two-Key auto-stabilisers.
-  tabletop_bridge: 'Enhanced by Arrow Learning-by-Doing (N:01) and Earned Mana: as table deliberative
-    trust grows, players unlock atomic 2-card/Tax-Key/Tranche package bids (''Assume X -> Deliver U'')
-    with zero exposure risk, cap Spoiler ransoms at 1W (Vickrey core), and auto-fire AMBER 70/30 debt-sinking
-    shock stabilisers.'
+    CBAx haircut), eliminates bid-shading via Vickrey-Nearest-Core pivot rebates, sails past single-actor
+    Empty-Palm bluffs, and survives 1.25-sigma SOE shocks at 99.9% via AMBER Two-Key stabilisers.
+  tabletop_bridge: 'At Tier 3 Te Taura Whiri (Q_eff >= 10 w/ N:01 & 9P+ Earned Mana), unlocks 4-card Closed-Fist
+    packages at 0W Political Drag, refunds +0.60W–2W Vickrey Pivot Rebates to pivotal builders, defeats
+    Empty-Palm Spoiler bluffs, and auto-fires AMBER 70/30 shock stabilisers.'
   references:
-  - Deming (1950 / 1986 / 1993) & Tiemann (2023) [Ref 54]
-  - Fixsen et al. (2005)
-  - Doc 1D Sec 3.1
-  - Doc 2B Sec 6.3 Coda & Sec 7.6
+  - Milgrom & Wilson (2020 Nobel) & Milgrom (2004)
+  - Cramton, Shoham, & Steinberg (2006) [Ref 60]
+  - Topkis (1998)
+  - Doc 1F, Doc 2B Sec 7.7 & Doc 2T Sec T6.3
   title: Milgrom–Wilson Combinatorial Clearinghouse & Shock Core (2020)
   mathematical_operator: \mathbf{u}^{\star} \in \mathcal{C}_{\mathrm{clear}}(\lambda,\psi_{\mathrm{backlog}})
     \iff \int \phi_r\bigl(s;\mathbf{u}^{\star}+\Delta\mathbf{u}_{\mathrm{Amber}}(\lambda)\bigr)d\mu_k(s)

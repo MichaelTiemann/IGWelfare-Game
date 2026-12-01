@@ -78,8 +78,8 @@ def build_front_card_html(
 
     if cid in card_overrides:
         ov = card_overrides[cid]
-        for k in ("name", "type", "flavor_text"):
-            if k in ov:
+        for k in ("name", "type", "flavor_text", "effects"):
+            if k in ov and ov[k]:
                 card[k] = ov[k]
 
     border_col = palette.get("border", "#0284c7")
@@ -101,7 +101,8 @@ def build_front_card_html(
         top_right_slot = gate_span
         bottom_right_slot = co2_html
 
-    asset_path = find_card_asset(themes_dir, search_order, cid)
+    is_b00 = (cid == "B:00")
+    asset_path = None if is_b00 else find_card_asset(themes_dir, search_order, cid)
     art_html = ""
     if asset_path is not None:
         try:
@@ -110,19 +111,28 @@ def build_front_card_html(
             rel_asset = asset_path
         art_html = f'<div class="card-art"><img src="{rel_asset.as_posix()}" alt="{html.escape(cid)}" /></div>'
 
+    all_effs = list(card.get("effects", []))
+    front_effs = all_effs[:3] if is_b00 else all_effs
     effects_html = [
         f'<div class="effect-block"><span class="effect-label">{html.escape(str(eff.get("label", "")))}:</span> '
         f'<span class="effect-rule">{html.escape(str(eff.get("rule", "")))}</span></div>'
-        for eff in card.get("effects", [])
+        for eff in front_effs
     ]
+    if is_b00 and len(all_effs) > 3:
+        effects_html.append(
+            '<div class="effect-block b00-turn-note"><span class="effect-label">&#8627; Continued on Fold-Over Back:</span> '
+            '<span class="effect-rule">Nat 1 &amp; Nat 20 Sub-Rolls (01:01&ndash;20:20), Stochastic Oracle, Master CE Equation &amp; Citations.</span></div>'
+        )
 
     synergies = ", ".join(card.get("synergy_links", []))
     flavor = html.escape(str(card.get("flavor_text", "")))
     anchor = html.escape(str(card.get("empirical_anchor", "")))
     cost_req = html.escape(str(card.get("cost_or_requirement", "")))
+    front_flavor_html = "" if is_b00 else f'<div class="card-flavor">&ldquo;{flavor}&rdquo;</div>'
+    front_anchor_html = "" if is_b00 else f'<div class="card-anchor"><strong>Anchor:</strong> {anchor}</div>'
 
     return f"""
-    <article class="card front-card" style="--card-border: {border_col}; --header-bg: {header_bg}; --badge-bg: {badge_bg}; --badge-txt: {badge_txt};">
+    <article class="card front-card{' card-no-art' if is_b00 else ''}" style="--card-border: {border_col}; --header-bg: {header_bg}; --badge-bg: {badge_bg}; --badge-txt: {badge_txt};">
       <header class="card-header">
         <div class="header-top">
           <div class="badge-group"><span class="pdd-badge">{html.escape(cid)}</span>{f'<span class="tranche-pill">⧉ 1/{int(card["copies"])} • 50/25/25%</span>' if int(card.get("copies", 1)) > 1 else ''}</div>
@@ -134,8 +144,8 @@ def build_front_card_html(
       <div class="card-cost"><strong>Cost / Req:</strong> {cost_req}</div>
       {art_html}
       <div class="card-body">{''.join(effects_html)}</div>
-      <div class="card-flavor">&ldquo;{flavor}&rdquo;</div>
-      <div class="card-anchor"><strong>Anchor:</strong> {anchor}</div>
+      {front_flavor_html}
+      {front_anchor_html}
       <footer class="card-footer">
         <div class="synergy-bar">🔗 <strong>Synergies:</strong> {html.escape(synergies)}</div>
         <div class="footer-right">{bottom_right_slot}</div>
@@ -168,8 +178,16 @@ def build_study_back_html(
     """
     cid = str(card_front.get("id", study_entry.get("id", "B:??"))).strip()
     cname = str(card_front.get("name", "Write-In Study Card")).strip()
-    if cid in card_overrides and "name" in card_overrides[cid]:
-        cname = str(card_overrides[cid]["name"]).strip()
+    front_effs_src = list(card_front.get("effects", []))
+    front_flavor_src = str(card_front.get("flavor_text", "")).strip()
+    if cid in card_overrides:
+        ov_b = card_overrides[cid]
+        if "name" in ov_b and ov_b["name"]:
+            cname = str(ov_b["name"]).strip()
+        if "effects" in ov_b and ov_b["effects"]:
+            front_effs_src = list(ov_b["effects"])
+        if "flavor_text" in ov_b and ov_b["flavor_text"]:
+            front_flavor_src = str(ov_b["flavor_text"]).strip()
 
     prefix = cid.split(":")[0] if ":" in cid else "B"
     palette = palettes.get(prefix, palettes["B"])
@@ -239,6 +257,49 @@ def build_study_back_html(
             fold_txt = f"{fold_txt} &bull; {COPYRIGHT_CARD_HTML}"
         fold_span = f'<span class="sb-fold-note">{fold_txt}</span>'
         footer_cls = "sb-footer"
+
+    if cid == "B:00" and len(front_effs_src) > 3:
+        b00_over_cols = "".join(
+            f'<div class="sb-b00-col"><strong>{html.escape(str(ef.get("label", "")))}:</strong> '
+            f'{html.escape(str(ef.get("rule", "")))}</div>'
+            for ef in front_effs_src[3:]
+        )
+        b00_flav = f'<div class="sb-b00-flavor">&ldquo;{html.escape(front_flavor_src)}&rdquo;</div>' if front_flavor_src else ""
+        return f"""
+    <div class="study-back-slot" style="--card-border: {border_col}; --header-bg: {header_bg}; --badge-bg: {badge_bg}; --badge-txt: {badge_txt};">
+      <div class="study-landscape-canvas sb-b00-canvas {rot_class}{dense_cls}">
+        <header class="sb-header">
+          <span class="pdd-badge">{html.escape(cid)} &bull; BACK</span>
+          <span class="sb-card-name">{html.escape(cname)}</span>
+        </header>
+
+        <div class="sb-b00-overflow">
+          <div class="sb-b00-grid">{b00_over_cols}</div>
+          {b00_flav}
+        </div>
+
+        <div class="sb-eq-frame">
+          <div class="sb-eq-title">{eq_title}</div>
+          <div class="sb-eq-math{eq_multiline_cls}">\\[ {latex_raw} \\]</div>
+        </div>
+
+        <div class="sb-b00-meta">
+          <div class="sb-b00-left">
+            <div class="sb-params"><strong>Calibration:</strong> {params_txt}</div>
+            <div class="sb-bridge"><strong>Proof Bridge:</strong> {html.escape(bridge_raw)}</div>
+          </div>
+          <div class="sb-citations">
+            <div class="sb-cite-heading">Primary Citations:</div>
+            <ul class="sb-cite-list">{cites_html}</ul>
+          </div>
+        </div>
+
+        <footer class="sb-footer sb-footer-full">
+          <span class="sb-mono-ref">📐 {mono_ref}</span>
+        </footer>
+      </div>
+    </div>
+    """
 
     return f"""
     <div class="study-back-slot" style="--card-border: {border_col}; --header-bg: {header_bg}; --badge-bg: {badge_bg}; --badge-txt: {badge_txt};">
@@ -593,6 +654,20 @@ def render_study_deck_html(
     .card-cost {{ font-size: 5.9pt; background: #f8fafc; border: 0.25mm solid #cbd5e1; padding: 0.9mm 1.4mm; border-radius: 0.8mm; margin-bottom: 1.2mm; line-height: 1.2; flex-shrink: 0; }}
     .card-art {{ height: 22mm; margin-bottom: 1.2mm; border-radius: 1mm; overflow: hidden; background: #f1f5f9; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }}
     .card-art img {{ width: 100%; height: 100%; object-fit: cover; }}
+    .card-no-art .card-body {{ gap: 1.35mm; justify-content: flex-start; }}
+    .card-no-art .effect-block {{ font-size: 6.15pt; line-height: 1.27; }}
+    .b00-turn-note {{ border-left-color: var(--card-border) !important; background: #f8fafc !important; padding: 0.8mm 1.2mm; margin-top: auto; font-size: 5.5pt !important; }}
+    .sb-b00-canvas {{ padding: 1.5mm 2.4mm 1.2mm 2.4mm !important; gap: 0.45mm !important; }}
+    .sb-b00-canvas .sb-header {{ padding: 0.65mm 1.4mm !important; }}
+    .sb-b00-canvas .sb-eq-frame {{ padding: 0.65mm 1.4mm !important; }}
+    .sb-b00-canvas .sb-eq-math {{ font-size: 6.9pt !important; padding: 0.15mm 0 !important; }}
+    .sb-b00-overflow {{ background: #fffbeb; border: 0.25mm solid #fcd34d; border-left: 1.1mm solid var(--card-border); border-radius: 0.9mm; padding: 0.7mm 1.2mm; flex-shrink: 0; }}
+    .sb-b00-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; font-size: 4.85pt; line-height: 1.16; color: #1e293b; }}
+    .sb-b00-flavor {{ font-size: 4.7pt; font-style: italic; color: #475569; margin-top: 0.35mm; border-top: 0.2mm dashed #cbd5e1; padding-top: 0.25mm; line-height: 1.12; }}
+    .sb-b00-meta {{ display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.5mm; align-items: start; }}
+    .sb-b00-meta .sb-params, .sb-b00-meta .sb-bridge {{ font-size: 4.85pt !important; line-height: 1.14 !important; margin-bottom: 0.3mm; }}
+    .sb-b00-meta .sb-citations {{ padding: 0.5mm 0.9mm !important; }}
+    .sb-b00-meta .sb-cite-list {{ font-size: 4.75pt !important; line-height: 1.12 !important; }}
     .card-body {{ flex: 1; display: flex; flex-direction: column; gap: 1.1mm; overflow: hidden; }}
     .effect-block {{ font-size: 6.0pt; line-height: 1.24; background: #ffffff; border-left: 0.8mm solid #cbd5e1; padding-left: 1.4mm; }}
     .effect-label {{ font-weight: 800; color: #0f172a; }}

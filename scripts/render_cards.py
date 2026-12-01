@@ -177,21 +177,19 @@ def render_deck_html(
     search_order = build_theme_search_order(themes_dir, theme_id, theme_cfg)
 
     rendered_cards: List[str] = []
+    b00_reverse_html: str = ""
     for raw_card in cards:
         card = dict(raw_card)
         cid = str(card.get("id", "")).strip()
         prefix = cid.split(":")[0] if ":" in cid else "B"
         palette = palettes.get(prefix, palettes["B"])
 
-        # Apply theme-specific text overrides (e.g., Te Waka Hourua titles/flavor)
+        # Apply theme-specific text overrides (e.g., Te Waka Hourua titles/flavor/effects)
         if cid in card_overrides:
             ov = card_overrides[cid]
-            if "name" in ov:
-                card["name"] = ov["name"]
-            if "type" in ov:
-                card["type"] = ov["type"]
-            if "flavor_text" in ov:
-                card["flavor_text"] = ov["flavor_text"]
+            for k in ("name", "type", "flavor_text", "effects"):
+                if k in ov and ov[k]:
+                    card[k] = ov[k]
 
         border_col = palette.get("border", "#0284c7")
         header_bg = palette.get("header_bg", "#e0f2fe")
@@ -208,8 +206,10 @@ def render_deck_html(
             top_right_slot = gate_span
             bottom_right_slot = co2_html
 
-        # Optional illustration asset
-        asset_path = find_card_asset(themes_dir, search_order, cid)
+        is_b00 = (cid == "B:00")
+
+        # Optional illustration asset (omitted for two-sided text-heavy B:00 Rule Zero plaque)
+        asset_path = None if is_b00 else find_card_asset(themes_dir, search_order, cid)
         art_html = ""
         if asset_path is not None:
             try:
@@ -218,21 +218,32 @@ def render_deck_html(
                 rel_asset = asset_path
             art_html = f'<div class="card-art"><img src="{rel_asset.as_posix()}" alt="{html.escape(cid)}" /></div>'
 
+        all_effs = list(card.get("effects", []))
+        front_effs = all_effs[:3] if is_b00 else all_effs
+        back_effs = all_effs[3:] if is_b00 else []
+
         effects_html = []
-        for eff in card.get("effects", []):
+        for eff in front_effs:
             lbl = html.escape(str(eff.get("label", "")))
             rule = html.escape(str(eff.get("rule", "")))
             effects_html.append(
                 f'<div class="effect-block"><span class="effect-label">{lbl}:</span> <span class="effect-rule">{rule}</span></div>'
+            )
+        if is_b00 and back_effs:
+            effects_html.append(
+                '<div class="effect-block b00-turn-note"><span class="effect-label">&#8627; Continued on Reverse:</span> '
+                '<span class="effect-rule">Nat 1 (01:01&ndash;01:20) &amp; Nat 20 (20:01&ndash;20:20) Sub-Rolls + Stochastic Additionality &amp; Political Stability Oracle.</span></div>'
             )
 
         synergies = ", ".join(card.get("synergy_links", []))
         flavor = html.escape(str(card.get("flavor_text", "")))
         anchor = html.escape(str(card.get("empirical_anchor", "")))
         cost_req = html.escape(str(card.get("cost_or_requirement", "")))
+        front_flavor_html = "" if is_b00 else f'<div class="card-flavor">&ldquo;{flavor}&rdquo;</div>'
+        front_anchor_html = "" if is_b00 else f'<div class="card-anchor"><strong>Anchor:</strong> {anchor}</div>'
 
         rendered_cards.append(f"""
-        <article class="card" style="--card-border: {border_col}; --header-bg: {header_bg}; --badge-bg: {badge_bg}; --badge-txt: {badge_txt};">
+        <article class="card{' card-no-art' if is_b00 else ''}" style="--card-border: {border_col}; --header-bg: {header_bg}; --badge-bg: {badge_bg}; --badge-txt: {badge_txt};">
           <header class="card-header">
             <div class="header-top">
               <div class="badge-group"><span class="pdd-badge">{html.escape(cid)}</span>{f'<span class="tranche-pill">⧉ {card["_copy_idx"]}/{card["_copy_total"]} • 50/25/25%</span>' if card.get("_copy_total", 1) > 1 else ''}</div>
@@ -246,8 +257,8 @@ def render_deck_html(
           <div class="card-body">
             {''.join(effects_html)}
           </div>
-          <div class="card-flavor">&ldquo;{flavor}&rdquo;</div>
-          <div class="card-anchor"><strong>Anchor:</strong> {anchor}</div>
+          {front_flavor_html}
+          {front_anchor_html}
           <footer class="card-footer">
             <div class="synergy-bar">🔗 <strong>Synergies:</strong> {html.escape(synergies)}</div>
             <div class="footer-right">{bottom_right_slot}</div>
@@ -255,6 +266,35 @@ def render_deck_html(
           <div class="card-copyright">{COPYRIGHT_CARD_HTML}</div>
         </article>
         """)
+
+        if is_b00 and back_effs and not b00_reverse_html:
+            back_effs_html = [
+                f'<div class="effect-block"><span class="effect-label">{html.escape(str(ef.get("label", "")))}:</span> '
+                f'<span class="effect-rule">{html.escape(str(ef.get("rule", "")))}</span></div>'
+                for ef in back_effs
+            ]
+            b00_reverse_html = f"""
+        <article class="card card-no-art" style="--card-border: {border_col}; --header-bg: {header_bg}; --badge-bg: {badge_bg}; --badge-txt: {badge_txt};">
+          <header class="card-header">
+            <div class="header-top">
+              <div class="badge-group"><span class="pdd-badge">{html.escape(cid)} &bull; REVERSE</span></div>
+              <div class="header-right"><span class="gate-tag">Rule Zero Continuation</span></div>
+            </div>
+            <h2 class="card-title">{html.escape(str(card.get("name", "")))}</h2>
+            <div class="card-type">Reverse Side &mdash; Sub-Rolls (01:01&ndash;20:20) &amp; Stochastic Oracle</div>
+          </header>
+          <div class="card-body">
+            {''.join(back_effs_html)}
+          </div>
+          <div class="card-flavor">&ldquo;{flavor}&rdquo;</div>
+          <div class="card-anchor"><strong>Anchor:</strong> {anchor}</div>
+          <footer class="card-footer">
+            <div class="synergy-bar">🔗 <strong>Synergies:</strong> {html.escape(synergies)}</div>
+            <div class="footer-right"><span class="gate-tag">Back of Sheet 1 Slot 1</span></div>
+          </footer>
+          <div class="card-copyright">{COPYRIGHT_CARD_HTML}</div>
+        </article>
+        """
 
     # Pad to a multiple of 10 with write-in P:?? deck wildcards (7 wildcards -> 50 slots)
     cards_per_sheet = 10
@@ -278,6 +318,24 @@ def render_deck_html(
             {''.join(batch)}
           </div>
           {footer_html}
+        </section>
+        """)
+
+    if b00_reverse_html:
+        spacer_cell = '<div class="card card-spacer" aria-hidden="true"></div>'
+        # Row 1, Col 5 (index 4) mirrors Row 1, Col 1 (index 0) on A3 Landscape Short-Edge Duplex
+        duplex_cells = [spacer_cell] * 10
+        duplex_cells[4] = b00_reverse_html
+        rev_footer = build_sheet_footer_html(
+            f"Foils &amp; Founders ({html.escape(active_theme_name)}) &mdash; "
+            "Sheet 1 Duplex Reverse for B:00 (Print 2-Sided w/ Sheet 1: Flip on Short Edge, or Cut &amp; Sleeve Behind Slot 1)"
+        )
+        sheet_blocks.append(f"""
+        <section class="a3-sheet">
+          <div class="card-grid">
+            {''.join(duplex_cells)}
+          </div>
+          {rev_footer}
         </section>
         """)
 
@@ -410,6 +468,10 @@ def render_deck_html(
       flex-shrink: 0;
     }}
     .card-art img {{ width: 100%; height: 100%; object-fit: cover; }}
+    .card-no-art .card-body {{ gap: 1.4mm; justify-content: flex-start; }}
+    .card-no-art .effect-block {{ font-size: 6.2pt; line-height: 1.28; }}
+    .b00-turn-note {{ border-left-color: var(--card-border) !important; background: #f8fafc !important; padding: 0.8mm 1.2mm; margin-top: auto; font-size: 5.6pt !important; }}
+    .card-spacer {{ border: none !important; background: transparent !important; visibility: hidden; }}
     .card-body {{
       flex: 1;
       display: flex;
